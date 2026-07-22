@@ -2,29 +2,45 @@
 
 import { motion } from "framer-motion";
 
+const particles = Array.from({ length: 40 }, (_, i) => ({
+  id: i,
+  left: Math.random() * 100,
+  top: Math.random() * 100,
+  size: Math.random() * 3 + 1,
+  duration: Math.random() * 8 + 8,
+  delay: Math.random() * 6,
+}));
+
 export default function Particles() {
   return (
-    <>
-      {[...Array(25)].map((_, i) => (
-        <motion.div
-          key={i}
-          className="absolute h-1 w-1 rounded-full bg-cyan-300/40"
+    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      {particles.map((particle) => (
+        <motion.span
+          key={particle.id}
           initial={{
-            x: Math.random() * 1800,
-            y: Math.random() * 1000,
-            opacity: Math.random() * 0.6 + 0.2,
+            opacity: 0,
+            scale: 0,
           }}
           animate={{
-            y: [null, -60],
-            opacity: [0.2, 1, 0.2],
+            opacity: [0.15, 0.8, 0.15],
+            y: [-20, 20, -20],
+            scale: [1, 1.4, 1],
           }}
           transition={{
-            duration: 4 + Math.random() * 4,
+            duration: particle.duration,
+            delay: particle.delay,
             repeat: Infinity,
-            delay: Math.random() * 4,
+            ease: "easeInOut",
           }}
+          style={{
+            left: `${particle.left}%`,
+            top: `${particle.top}%`,
+            width: particle.size,
+            height: particle.size,
+          }}
+          className="absolute rounded-full bg-cyan-300/40"
         />
       ))}
-    </>
+    </div>
   );
 }

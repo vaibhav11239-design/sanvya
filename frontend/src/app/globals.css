@@ -50,3 +50,13 @@ button{
 input{
   font:inherit;
 }
+
+html,
+body {
+  cursor: none;
+}
+
+a,
+button {
+  cursor: none;
+}

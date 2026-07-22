@@ -2,8 +2,12 @@
 
 import { motion } from "framer-motion";
 import Button from "@/components/ui/Button";
+import { useAppFlow } from "@/providers/AppFlowProvider";
 
 export default function Navbar() {
+
+  const { navigate } = useAppFlow();
+
   return (
     <motion.header
       initial={{ opacity: 0, y: -40 }}
@@ -51,7 +55,10 @@ export default function Navbar() {
           ))}
         </div>
 
-        <Button className="px-6 py-3">
+        <Button
+          className="px-6 py-3"
+          onClick={() => navigate("details")}
+        >
           Join Beta
         </Button>
       </nav>
