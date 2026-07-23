@@ -11,13 +11,13 @@ export default function HeroTitle() {
             flex
             flex-wrap
             justify-center
-            text-5xl
+            text-6xl
             font-black
-            tracking-[0.12em]
-            sm:text-6xl
+            tracking-[0.08em]
+            sm:text-7xl
             md:text-8xl
-            lg:text-9xl
-            md:tracking-[0.22em]
+            lg:text-[8rem]
+            xl:text-[9rem]
           "
         >
           {letters.map((letter, index) => (
@@ -33,8 +33,8 @@ export default function HeroTitle() {
                 bg-clip-text
                 text-transparent
                 opacity-0
+                drop-shadow-[0_0_35px_rgba(34,211,238,.45)]
                 will-change-transform
-                drop-shadow-[0_0_30px_rgba(34,211,238,.45)]
               "
             >
               {letter}
@@ -43,20 +43,31 @@ export default function HeroTitle() {
         </h1>
       </div>
 
-      <p
-        className="
-          mt-5
-          text-center
-          text-sm
-          font-medium
-          uppercase
-          tracking-[0.35em]
-          text-cyan-300/90
-          sm:text-base
-        "
-      >
-        Built for the Next Generation of Infoscions
-      </p>
+      <div className="mt-8 space-y-2 text-center">
+        <p
+          className="
+            text-sm
+            font-semibold
+            uppercase
+            tracking-[0.45em]
+            text-cyan-300/90
+            sm:text-base
+          "
+        >
+          Built for the Next Generation
+        </p>
+
+        <p
+          className="
+            text-lg
+            font-medium
+            text-slate-400
+            sm:text-xl
+          "
+        >
+          of Infoscions
+        </p>
+      </div>
     </div>
   );
 }

@@ -74,25 +74,15 @@ tl.to(
   },
   "-=0.35"
 );
-
 tl.from(
-  ".hero-subtitle",
+  ".hero-card p",
   {
     opacity: 0,
-    y: 30,
+    y: 24,
+    stagger: 0.12,
     duration: 0.6,
   },
   "-=0.15"
-);
-
-tl.from(
-  ".hero-description",
-  {
-    opacity: 0,
-    y: 25,
-    duration: 0.6,
-  },
-  "-=0.2"
 );
 
 tl.from(
@@ -101,6 +91,17 @@ tl.from(
     opacity: 0,
     y: 25,
     duration: 0.55,
+  },
+  "-=0.15"
+);
+
+tl.from(
+  ".hero-card .rounded-full",
+  {
+    opacity: 0,
+    scale: 0.9,
+    stagger: 0.05,
+    duration: 0.45,
   },
   "-=0.2"
 );

@@ -2,62 +2,90 @@
 
 import { motion } from "framer-motion";
 
-const reviews = [
+const stats = [
   {
-    name: "Aarav",
-    role: "Systems Engineer Trainee",
-    text: "SĀNVYA helped me connect with people from different batches during induction. It made settling into the Infosys campus much easier.",
-    icon: "👨‍💻",
+    value: "100%",
+    title: "Privacy First",
+    description:
+      "Stay anonymous until you choose to reveal your identity.",
+    icon: "🔒",
   },
   {
-    name: "Priya",
-    role: "Digital Specialist Trainee",
-    text: "I found amazing study partners and hackathon teammates without worrying about introductions. The anonymous approach feels refreshing.",
-    icon: "🚀",
+    value: "Nearby",
+    title: "Smart Discovery",
+    description:
+      "Find Infoscions around your campus effortlessly.",
+    icon: "📍",
   },
   {
-    name: "Rohan",
-    role: "Full Stack Enthusiast",
-    text: "The best part is meeting nearby Infoscions naturally. It feels like a modern networking platform built specifically for campus life.",
+    value: "24×7",
+    title: "Always Connected",
+    description:
+      "Build friendships and communities anytime.",
+    icon: "🌐",
+  },
+  {
+    value: "∞",
+    title: "Meaningful Connections",
+    description:
+      "Create memories that extend beyond training.",
     icon: "🤝",
   },
 ];
 
-const stats = [
-  {
-    number: "100%",
-    label: "Privacy First",
-  },
-  {
-    number: "24×7",
-    label: "Community",
-  },
-  {
-    number: "∞",
-    label: "Connections",
-  },
+const highlights = [
+  "Hackathons",
+  "Study Groups",
+  "Weekend Trips",
+  "Project Teams",
+  "Coffee Chats",
+  "Basketball",
+  "Gym Buddies",
+  "Campus Events",
 ];
 
 export default function Testimonials() {
   return (
     <section
       id="community"
-      className="relative overflow-hidden px-5 py-24 sm:px-8 lg:px-12"
+      className="
+        relative
+        overflow-hidden
+        px-5
+        py-32
+        sm:px-8
+        lg:px-12
+      "
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        {highlights.map((item, index) => (
+          <span
+            key={item}
+            className="
+              absolute
+              select-none
+              text-sm
+              font-medium
+              uppercase
+              tracking-[0.35em]
+              text-cyan-300/[0.05]
+            "
+            style={{
+              top: `${8 + index * 10}%`,
+              left: index % 2 === 0 ? "8%" : "78%",
+            }}
+          >
+            {item}
+          </span>
+        ))}
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-7xl">
         <motion.div
-          initial={{
-            opacity: 0,
-            y: 60,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
+          initial={{ opacity: 0, y: 60 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{
-            duration: 0.8,
-          }}
+          transition={{ duration: 0.8 }}
           className="text-center"
         >
           <span
@@ -65,16 +93,16 @@ export default function Testimonials() {
               inline-flex
               rounded-full
               border
-              border-cyan-400/30
+              border-cyan-400/20
               bg-cyan-400/10
-              px-5
+              px-6
               py-2
               text-sm
               font-medium
               text-cyan-300
             "
           >
-            Community Experience
+            Community Highlights
           </span>
 
           <h2
@@ -82,101 +110,89 @@ export default function Testimonials() {
               mt-8
               text-4xl
               font-black
+              leading-tight
               text-white
               sm:text-5xl
               lg:text-6xl
             "
           >
-            Why
-            <span className="bg-gradient-to-r from-cyan-300 via-white to-violet-300 bg-clip-text text-transparent">
-              {" "}
-              Infoscions{" "}
+            Built Around
+            <br />
+
+            <span
+              className="
+                bg-gradient-to-r
+                from-cyan-300
+                via-white
+                to-violet-300
+                bg-clip-text
+                text-transparent
+              "
+            >
+              Real Campus Life
             </span>
-            Love SĀNVYA
           </h2>
 
           <p
             className="
               mx-auto
-              mt-6
+              mt-8
               max-w-3xl
-              text-base
-              leading-8
+              text-lg
+              leading-9
               text-slate-400
-              sm:text-lg
             "
           >
-            More than an anonymous chat platform, SĀNVYA is designed to
-            help every Infosys trainee discover meaningful people,
-            collaborate effortlessly and create unforgettable campus
-            memories.
+            SĀNVYA isn't another social network. It's a community created
+            exclusively for Infoscions to build meaningful relationships,
+            collaborate and experience campus life together.
           </p>
         </motion.div>
 
-        {/* Stats */}
-
-        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-3">
-          {stats.map((item) => (
-            <div
-              key={item.label}
-              className="
-                rounded-3xl
-                border
-                border-cyan-400/20
-                bg-white/5
-                p-6
-                text-center
-                backdrop-blur-xl
-              "
-            >
-              <h3 className="text-4xl font-black text-cyan-300">
-                {item.number}
-              </h3>
-
-              <p className="mt-2 text-slate-400">
-                {item.label}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Review Cards */}
-
-        <div className="mt-16 grid gap-8 md:grid-cols-3">
-          {reviews.map((item, index) => (
+        <div
+          className="
+            mt-24
+            grid
+            gap-8
+            sm:grid-cols-2
+            xl:grid-cols-4
+          "
+        >
+          {stats.map((item, index) => (
             <motion.div
-              key={item.name}
+              key={item.title}
               initial={{
                 opacity: 0,
-                y: 60,
+                y: 50,
               }}
               whileInView={{
                 opacity: 1,
                 y: 0,
               }}
-              viewport={{ once: true }}
+              viewport={{
+                once: true,
+              }}
               transition={{
-                duration: 0.8,
-                delay: index * 0.15,
+                duration: 0.7,
+                delay: index * 0.1,
               }}
               whileHover={{
-                y: -10,
-                scale: 1.03,
+                y: -8,
               }}
               className="
                 group
                 relative
                 overflow-hidden
-                rounded-[2rem]
+                rounded-[32px]
                 border
                 border-white/10
-                bg-white/5
+                bg-white/[0.04]
                 p-8
-                backdrop-blur-2xl
+                backdrop-blur-3xl
                 transition-all
                 duration-500
-                hover:border-cyan-400/40
-                hover:shadow-[0_0_40px_rgba(34,211,238,.18)]
+                hover:border-cyan-300/30
+                hover:shadow-[0_0_60px_rgba(34,211,238,.15)]
               "
             >
               <div
@@ -188,95 +204,156 @@ export default function Testimonials() {
                   via-transparent
                   to-violet-400/5
                   opacity-0
-                  transition-opacity
+                  transition
                   duration-500
                   group-hover:opacity-100
                 "
               />
 
               <div className="relative z-10">
-                <div
-                  className="
-                    flex
-                    h-16
-                    w-16
-                    items-center
-                    justify-center
-                    rounded-2xl
-                    border
-                    border-cyan-400/20
-                    bg-cyan-400/10
-                    text-3xl
-                  "
-                >
-                  {item.icon}
-                </div>
+                <div className="text-4xl">{item.icon}</div>
 
-                <div className="mt-6 text-amber-300 text-xl">
-                  ★★★★★
-                </div>
+                <h3 className="mt-6 text-4xl font-black text-cyan-300">
+                  {item.value}
+                </h3>
 
-                <p className="mt-5 leading-8 text-slate-300">
-                  "{item.text}"
+                <h4 className="mt-4 text-xl font-bold text-white">
+                  {item.title}
+                </h4>
+
+                <p className="mt-5 leading-8 text-slate-400">
+                  {item.description}
                 </p>
-
-                <div className="mt-8 border-t border-white/10 pt-6">
-                  <h3 className="text-lg font-semibold text-white">
-                    {item.name}
-                  </h3>
-
-                  <p className="mt-1 text-sm text-cyan-300">
-                    {item.role}
-                  </p>
-                </div>
               </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Bottom CTA */}
-
         <motion.div
           initial={{
             opacity: 0,
-            y: 40,
+            y: 50,
           }}
           whileInView={{
             opacity: 1,
             y: 0,
           }}
-          viewport={{ once: true }}
+          viewport={{
+            once: true,
+          }}
           transition={{
-            delay: 0.2,
             duration: 0.8,
+            delay: 0.2,
           }}
           className="
-            mx-auto
-            mt-20
-            max-w-5xl
-            rounded-[2rem]
+            mt-28
+            overflow-hidden
+            rounded-[40px]
             border
-            border-cyan-400/20
+            border-white/10
             bg-gradient-to-r
             from-cyan-500/10
-            via-white/5
+            via-white/[0.04]
             to-violet-500/10
             p-8
-            text-center
-            backdrop-blur-2xl
+            backdrop-blur-3xl
             sm:p-12
+            lg:p-16
           "
         >
-          <h3 className="text-3xl font-bold text-white">
-            Every Great Friendship Starts With One Conversation.
-          </h3>
+          <div className="text-center">
+            <p
+              className="
+                text-sm
+                font-semibold
+                uppercase
+                tracking-[0.35em]
+                text-cyan-300
+              "
+            >
+              More Than an App
+            </p>
 
-          <p className="mx-auto mt-6 max-w-3xl leading-8 text-slate-300">
-            Whether you're looking for your next project partner, gym
-            buddy, study group, hackathon teammate or lifelong friend,
-            SĀNVYA brings nearby Infoscions together through genuine
-            conversations instead of profiles.
-          </p>
+            <h3
+              className="
+                mt-5
+                text-3xl
+                font-black
+                leading-tight
+                text-white
+                sm:text-4xl
+                lg:text-5xl
+              "
+            >
+              A Community That
+              <span
+                className="
+                  bg-gradient-to-r
+                  from-cyan-300
+                  via-white
+                  to-violet-300
+                  bg-clip-text
+                  text-transparent
+                "
+              >
+                {" "}Grows Together
+              </span>
+            </h3>
+
+            <p
+              className="
+                mx-auto
+                mt-8
+                max-w-4xl
+                text-lg
+                leading-9
+                text-slate-300
+              "
+            >
+              Whether you're preparing for assessments, participating in
+              hackathons, exploring the Infosys campus, searching for a
+              coding partner, joining weekend activities, or simply making
+              lifelong friends, <span className="font-semibold text-cyan-300">SĀNVYA</span> helps every
+              Infoscion connect with the right people at the right moment.
+            </p>
+          </div>
+
+          <div
+            className="
+              mt-14
+              flex
+              flex-wrap
+              items-center
+              justify-center
+              gap-4
+            "
+          >
+            {highlights.map((item) => (
+              <div
+                key={item}
+                className="
+                  rounded-full
+                  border
+                  border-white/10
+                  bg-white/[0.05]
+                  px-6
+                  py-3
+                  text-sm
+                  font-medium
+                  text-slate-200
+                  backdrop-blur-xl
+                  transition-all
+                  duration-300
+                  hover:-translate-y-1
+                  hover:border-cyan-300/30
+                  hover:bg-cyan-400/10
+                  hover:text-cyan-300
+                "
+              >
+                {item}
+              </div>
+            ))}
+          </div>
         </motion.div>
       </div>
     </section>

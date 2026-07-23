@@ -6,25 +6,25 @@ const steps = [
   {
     number: "01",
     title: "Join SĀNVYA",
-    text: "Enter your basic details and become part of the Infoscions community in just a few seconds.",
+    text: "Create your profile in seconds and become a part of the exclusive Infoscions community.",
     icon: "🚀",
   },
   {
     number: "02",
-    title: "Find Nearby Infoscions",
-    text: "Discover fellow batchmates around the Infosys campus while keeping your identity private.",
+    title: "Discover People",
+    text: "Find nearby batchmates based on your campus location while staying completely anonymous.",
     icon: "📍",
   },
   {
     number: "03",
-    title: "Connect & Converse",
-    text: "Start meaningful anonymous conversations, make friends, build study groups and grow your network.",
+    title: "Start Conversations",
+    text: "Build friendships, coding circles, study groups and meaningful campus connections.",
     icon: "💬",
   },
   {
     number: "04",
     title: "Reveal When Ready",
-    text: "Reveal your identity only when both of you feel comfortable. Your privacy always stays in your hands.",
+    text: "Only reveal your identity when both people are comfortable. Your privacy always comes first.",
     icon: "🤝",
   },
 ];
@@ -33,7 +33,14 @@ export default function Timeline() {
   return (
     <section
       id="features"
-      className="relative overflow-hidden px-5 py-24 sm:px-8 lg:px-12"
+      className="
+        relative
+        overflow-hidden
+        px-5
+        py-32
+        sm:px-8
+        lg:px-12
+      "
     >
       <div className="mx-auto max-w-7xl">
         <motion.div
@@ -45,7 +52,9 @@ export default function Timeline() {
             opacity: 1,
             y: 0,
           }}
-          viewport={{ once: true }}
+          viewport={{
+            once: true,
+          }}
           transition={{
             duration: 0.8,
           }}
@@ -56,9 +65,9 @@ export default function Timeline() {
               inline-flex
               rounded-full
               border
-              border-cyan-400/30
+              border-cyan-400/20
               bg-cyan-400/10
-              px-5
+              px-6
               py-2
               text-sm
               font-medium
@@ -73,55 +82,66 @@ export default function Timeline() {
               mt-8
               text-4xl
               font-black
+              leading-tight
               text-white
               sm:text-5xl
               lg:text-6xl
             "
           >
-            Your Journey as an
+            Your Journey
             <br />
-            <span className="bg-gradient-to-r from-cyan-300 via-white to-violet-300 bg-clip-text text-transparent">
-              Infoscion
+
+            <span
+              className="
+                bg-gradient-to-r
+                from-cyan-300
+                via-white
+                to-violet-300
+                bg-clip-text
+                text-transparent
+              "
+            >
+              Starts Here
             </span>
           </h2>
 
           <p
             className="
               mx-auto
-              mt-6
+              mt-8
               max-w-3xl
-              text-base
-              leading-8
+              text-lg
+              leading-9
               text-slate-400
-              sm:text-lg
             "
           >
-            From discovering nearby batchmates to building lifelong
-            friendships, SĀNVYA makes every interaction inside the Infosys
-            campus effortless and memorable.
+            Four simple steps are all it takes to discover nearby
+            Infoscions, build meaningful connections and make your Infosys
+            experience unforgettable.
           </p>
         </motion.div>
 
-        <div className="relative mt-20">
-          {/* Desktop Timeline Line */}
+        <div className="relative mt-28">
+          {/* Timeline Line */}
 
           <div
             className="
               absolute
               left-1/2
+              top-0
               hidden
               h-full
-              w-[2px]
+              w-px
               -translate-x-1/2
               bg-gradient-to-b
-              from-cyan-400
+              from-cyan-300
               via-cyan-300/40
               to-transparent
               lg:block
             "
           />
 
-          <div className="space-y-12 lg:space-y-20">
+          <div className="space-y-20">
             {steps.map((step, index) => (
               <motion.div
                 key={step.number}
@@ -133,9 +153,12 @@ export default function Timeline() {
                   opacity: 1,
                   x: 0,
                 }}
-                viewport={{ once: true }}
+                viewport={{
+                  once: true,
+                }}
                 transition={{
-                  duration: 0.8,
+                  duration: 0.7,
+                  delay: index * 0.1,
                 }}
                 className={`
                   flex
@@ -147,25 +170,23 @@ export default function Timeline() {
                   }
                 `}
               >
-                {/* Card */}
-
-                <div className="w-full lg:w-1/2">
+                <div className="w-full lg:w-[calc(50%-40px)]">
                   <div
                     className="
                       group
                       relative
                       overflow-hidden
-                      rounded-[2rem]
+                      rounded-[32px]
                       border
                       border-white/10
-                      bg-white/5
-                      p-8
-                      backdrop-blur-2xl
+                      bg-white/[0.04]
+                      p-9
+                      backdrop-blur-3xl
                       transition-all
                       duration-500
                       hover:-translate-y-2
-                      hover:border-cyan-400/40
-                      hover:shadow-[0_0_40px_rgba(34,211,238,.18)]
+                      hover:border-cyan-300/30
+                      hover:shadow-[0_0_60px_rgba(34,211,238,.15)]
                     "
                   >
                     <div
@@ -177,33 +198,33 @@ export default function Timeline() {
                         via-transparent
                         to-violet-400/5
                         opacity-0
-                        transition-opacity
+                        transition
                         duration-500
                         group-hover:opacity-100
                       "
                     />
 
                     <div className="relative z-10">
-                      <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-5">
                         <div
                           className="
                             flex
-                            h-14
-                            w-14
+                            h-16
+                            w-16
                             items-center
                             justify-center
-                            rounded-2xl
+                            rounded-3xl
                             border
                             border-cyan-400/20
                             bg-cyan-400/10
-                            text-2xl
+                            text-3xl
                           "
                         >
                           {step.icon}
                         </div>
 
                         <div>
-                          <p className="text-sm tracking-[0.3em] text-cyan-300">
+                          <p className="text-sm tracking-[0.35em] text-cyan-300">
                             STEP {step.number}
                           </p>
 
@@ -213,34 +234,169 @@ export default function Timeline() {
                         </div>
                       </div>
 
-                      <p className="mt-6 leading-8 text-slate-400">
+                      <p className="mt-7 leading-8 text-slate-400">
                         {step.text}
                       </p>
                     </div>
                   </div>
                 </div>
 
-                {/* Center Dot */}
-
-                <div className="hidden justify-center lg:flex lg:w-20">
+                <div className="hidden lg:flex lg:w-20 justify-center">
                   <div
                     className="
-                      h-6
-                      w-6
+                      relative
+                      flex
+                      h-7
+                      w-7
+                      items-center
+                      justify-center
                       rounded-full
                       border-4
                       border-cyan-300
                       bg-[#09090B]
-                      shadow-[0_0_20px_rgba(34,211,238,.45)]
+                      shadow-[0_0_25px_rgba(34,211,238,.4)]
                     "
-                  />
+                  >
+                    <div className="h-2 w-2 rounded-full bg-cyan-300" />
+                  </div>
                 </div>
 
-                <div className="hidden lg:block lg:w-1/2" />
+                <div className="hidden lg:block lg:w-[calc(50%-40px)]" />
               </motion.div>
             ))}
-          </div>
+                      </div>
         </div>
+
+        <motion.div
+          initial={{
+            opacity: 0,
+            y: 50,
+          }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          viewport={{
+            once: true,
+          }}
+          transition={{
+            duration: 0.8,
+            delay: 0.2,
+          }}
+          className="
+            mt-28
+            overflow-hidden
+            rounded-[40px]
+            border
+            border-white/10
+            bg-gradient-to-r
+            from-cyan-500/10
+            via-white/[0.04]
+            to-violet-500/10
+            p-8
+            backdrop-blur-3xl
+            sm:p-12
+            lg:p-16
+          "
+        >
+          <div
+            className="
+              flex
+              flex-col
+              items-center
+              justify-between
+              gap-10
+              lg:flex-row
+            "
+          >
+            <div className="max-w-2xl">
+              <p
+                className="
+                  text-sm
+                  font-semibold
+                  uppercase
+                  tracking-[0.35em]
+                  text-cyan-300
+                "
+              >
+                Ready to Begin?
+              </p>
+
+              <h3
+                className="
+                  mt-4
+                  text-3xl
+                  font-black
+                  leading-tight
+                  text-white
+                  sm:text-4xl
+                "
+              >
+                Meet Your Future
+                <span
+                  className="
+                    bg-gradient-to-r
+                    from-cyan-300
+                    via-white
+                    to-violet-300
+                    bg-clip-text
+                    text-transparent
+                  "
+                >
+                  {" "}Infoscions
+                </span>
+              </h3>
+
+              <p
+                className="
+                  mt-6
+                  text-lg
+                  leading-9
+                  text-slate-300
+                "
+              >
+                Discover meaningful friendships, build your campus network,
+                and experience Infosys in a completely new way with SĀNVYA.
+              </p>
+            </div>
+
+            <div
+              className="
+                grid
+                w-full
+                max-w-md
+                grid-cols-2
+                gap-5
+              "
+            >
+              {[
+                ["🔒", "Private"],
+                ["📍", "Nearby"],
+                ["🤝", "Trusted"],
+                ["⚡", "Instant"],
+              ].map(([icon, text]) => (
+                <div
+                  key={text}
+                  className="
+                    rounded-3xl
+                    border
+                    border-white/10
+                    bg-white/[0.05]
+                    p-6
+                    text-center
+                    backdrop-blur-xl
+                  "
+                >
+                  <div className="text-3xl">{icon}</div>
+
+                  <p className="mt-3 text-sm font-medium text-white">
+                    {text}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

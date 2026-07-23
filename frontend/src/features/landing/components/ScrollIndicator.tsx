@@ -8,91 +8,89 @@ export default function ScrollIndicator() {
       initial={{ opacity: 0 }}
       animate={{
         opacity: [0.4, 1, 0.4],
-        y: [0, 10, 0],
       }}
       transition={{
-        duration: 2,
+        duration: 2.5,
         repeat: Infinity,
         ease: "easeInOut",
       }}
       className="
         absolute
-        bottom-6
+        bottom-8
         left-1/2
         z-20
         flex
         -translate-x-1/2
         flex-col
         items-center
-        gap-3
+        gap-4
       "
     >
       <span
         className="
-          text-xs
+          hidden
+          text-[11px]
           font-medium
           uppercase
-          tracking-[0.35em]
+          tracking-[0.45em]
           text-cyan-300/80
-          hidden
           sm:block
         "
       >
-        Scroll Down
+        Scroll
       </span>
 
       <div
         className="
           relative
           flex
-          h-14
-          w-8
-          justify-center
+          h-16
+          w-[2px]
+          overflow-hidden
           rounded-full
-          border
-          border-cyan-300/30
-          bg-white/5
-          backdrop-blur-xl
-          shadow-[0_0_20px_rgba(34,211,238,.15)]
+          bg-white/10
         "
       >
         <motion.div
           animate={{
-            y: [6, 28, 6],
+            y: ["-100%", "220%"],
           }}
           transition={{
-            duration: 1.8,
+            duration: 1.6,
             repeat: Infinity,
             ease: "easeInOut",
           }}
           className="
-            mt-1
-            h-3
-            w-3
-            rounded-full
-            bg-cyan-300
-            shadow-[0_0_15px_rgba(34,211,238,.8)]
-          "
-        />
-
-        <motion.div
-          animate={{
-            opacity: [0.25, 0.7, 0.25],
-            scale: [1, 1.15, 1],
-          }}
-          transition={{
-            duration: 2,
-            repeat: Infinity,
-          }}
-          className="
             absolute
-            inset-0
+            h-6
+            w-full
             rounded-full
-            border
-            border-cyan-300/20
+            bg-gradient-to-b
+            from-cyan-200
+            via-cyan-300
+            to-transparent
+            shadow-[0_0_18px_rgba(34,211,238,.7)]
           "
         />
       </div>
+
+      <motion.div
+        animate={{
+          y: [0, 6, 0],
+        }}
+        transition={{
+          duration: 1.6,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="
+          h-2.5
+          w-2.5
+          rounded-full
+          bg-cyan-300
+          shadow-[0_0_20px_rgba(34,211,238,.9)]
+        "
+      />
     </motion.div>
   );
 }
