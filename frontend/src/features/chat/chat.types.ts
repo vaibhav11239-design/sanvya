@@ -5,6 +5,8 @@ export type MessageType =
   | "STRANGER_LEFT"
   | "TYPING"
   | "STOP_TYPING"
+  | "CAMERA_ON"
+  | "CAMERA_OFF"
   | "SYSTEM";
 
 export interface ChatMessage {

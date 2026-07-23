@@ -20,3 +20,15 @@ export interface CallEndMessage {
   roomId: string;
   senderId: string;
 }
+
+/*
+ * ----------------------------------------
+ * Camera State
+ * ----------------------------------------
+ */
+
+export interface CameraStateMessage {
+  roomId: string;
+  senderId: string;
+  enabled: boolean;
+}

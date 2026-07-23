@@ -37,6 +37,12 @@ export function VideoProvider({
   const [cameraEnabled, setCameraEnabled] =
     useState(true);
 
+  /*
+   * Remote user's camera state
+   */
+  const [remoteCameraEnabled, setRemoteCameraEnabled] =
+    useState(true);
+
   const [microphoneEnabled, setMicrophoneEnabled] =
     useState(true);
 
@@ -52,6 +58,7 @@ export function VideoProvider({
       peerConnection,
 
       cameraEnabled,
+      remoteCameraEnabled,
       microphoneEnabled,
       speakerEnabled,
 
@@ -62,6 +69,7 @@ export function VideoProvider({
       setPeerConnection,
 
       setCameraEnabled,
+      setRemoteCameraEnabled,
       setMicrophoneEnabled,
       setSpeakerEnabled,
 
@@ -75,6 +83,7 @@ export function VideoProvider({
       peerConnection,
 
       cameraEnabled,
+      remoteCameraEnabled,
       microphoneEnabled,
       speakerEnabled,
 

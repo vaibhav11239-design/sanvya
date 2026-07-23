@@ -20,6 +20,11 @@ public enum MessageType {
     // Stranger left conversation
     STRANGER_LEFT,
 
+    // Camera events
+    CAMERA_ON,
+
+    CAMERA_OFF,
+
     // System generated message
     SYSTEM
 }

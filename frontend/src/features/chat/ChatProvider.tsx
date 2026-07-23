@@ -27,6 +27,10 @@ type Context = {
 
   sendMessage: (text: string) => void;
 
+  sendSystemMessage: (
+    type: "CAMERA_ON" | "CAMERA_OFF"
+  ) => void;
+
   leaveChat: () => void;
 
   resetChat: () => void;
@@ -36,6 +40,7 @@ const ChatContext = createContext<Context>({
   messages: [],
   status: "CONNECTED",
   sendMessage: () => {},
+  sendSystemMessage: () => {},
   leaveChat: () => {},
   resetChat: () => {},
 });
@@ -119,6 +124,24 @@ export function ChatProvider({
     });
 
   }
+  function sendSystemMessage(
+  type: "CAMERA_ON" | "CAMERA_OFF"
+) {
+
+  if (!roomId || !user) {
+    return;
+  }
+
+  websocketService.send({
+    roomId,
+    senderId: user.userId,
+    nickname: user.nickname,
+    type,
+    content: "",
+    timestamp: new Date().toISOString(),
+  });
+
+}
 
   function resetChat() {
 
@@ -131,22 +154,25 @@ export function ChatProvider({
   }
 
   const value = useMemo(
-    () => ({
-      messages,
+  () => ({
+    messages,
 
-      status,
+    status,
 
-      sendMessage,
+    sendMessage,
 
-      leaveChat,
+    sendSystemMessage,
 
-      resetChat,
-    }),
+    leaveChat,
+
+    resetChat,
+  }),
     [
-      messages,
-      status,
-      leaveChat,
-    ]
+  messages,
+  status,
+  leaveChat,
+  sendSystemMessage,
+]
   );
 
   return (

@@ -24,6 +24,8 @@ import HeroSection from "./components/HeroSection";
 import About from "./components/About";
 import Timeline from "./components/Timeline";
 import Testimonials from "./components/Testimonials";
+import Feedback from "./components/Feedback";
+import Footer from "./components/Footer";
 
 function LandingContent() {
   const { screen } = useAppFlow();
@@ -50,9 +52,16 @@ function LandingContent() {
 
           <main className="relative z-10">
             <HeroSection />
+
             <About />
+
             <Timeline />
+
             <Testimonials />
+
+            <Feedback />
+
+            <Footer />
           </main>
         </>
       ) : (

@@ -5,9 +5,11 @@ import type {
   WebRTCAnswer,
   IceCandidateMessage,
   CallEndMessage,
+  CameraStateMessage,
 } from "@/shared/types/webrtc.types";
 
 class SignalingService {
+
   /*
    * ----------------------------------------
    * Offer
@@ -56,7 +58,7 @@ class SignalingService {
 
   /*
    * ----------------------------------------
-   * ICE Candidate
+   * ICE
    * ----------------------------------------
    */
 
@@ -81,11 +83,40 @@ class SignalingService {
 
   /*
    * ----------------------------------------
+   * Camera State
+   * ----------------------------------------
+   */
+
+  sendCameraState(
+    message: CameraStateMessage
+  ) {
+    stompManager.publish(
+      "/app/webrtc.camera",
+      message
+    );
+  }
+
+  subscribeCameraState(
+    roomId: string,
+    callback: (
+      message: CameraStateMessage
+    ) => void
+  ) {
+    return stompManager.subscribe(
+      `/topic/webrtc/${roomId}/camera`,
+      callback
+    );
+  }
+
+  /*
+   * ----------------------------------------
    * Call End
    * ----------------------------------------
    */
 
-  sendCallEnd(message: CallEndMessage) {
+  sendCallEnd(
+    message: CallEndMessage
+  ) {
     stompManager.publish(
       "/app/webrtc.end",
       message
@@ -111,6 +142,7 @@ class SignalingService {
    */
 
   unsubscribe(roomId: string) {
+
     stompManager.unsubscribe(
       `/topic/webrtc/${roomId}/offer`
     );
@@ -121,6 +153,10 @@ class SignalingService {
 
     stompManager.unsubscribe(
       `/topic/webrtc/${roomId}/ice`
+    );
+
+    stompManager.unsubscribe(
+      `/topic/webrtc/${roomId}/camera`
     );
 
     stompManager.unsubscribe(

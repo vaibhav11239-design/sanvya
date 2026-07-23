@@ -19,52 +19,57 @@ export function useVideo() {
 
   const {
 
-    status,
-    setStatus,
+  status,
+  setStatus,
 
-    cameraEnabled,
-    setCameraEnabled,
+  cameraEnabled,
+  setCameraEnabled,
 
-    microphoneEnabled,
-    setMicrophoneEnabled,
+  remoteCameraEnabled,
+  setRemoteCameraEnabled,
 
-    speakerEnabled,
-    setSpeakerEnabled,
+  microphoneEnabled,
+  setMicrophoneEnabled,
 
-    localStream,
-    setLocalStream,
+  speakerEnabled,
+  setSpeakerEnabled,
 
-    remoteStream,
+  localStream,
+  setLocalStream,
 
-    peerConnection,
+  remoteStream,
 
-  } = useVideoContext();
+  peerConnection,
 
-  const {
-
-    roomId,
-    setRoomId,
-    setStep,
-
-  } = useMatchmaking();
+} = useVideoContext();
 
   const {
 
-    createConnection,
-    registerListeners,
+  roomId,
+  user,
+  setRoomId,
+  setStep,
 
-    createOffer,
+} = useMatchmaking();
 
-    receiveOffer,
-    receiveAnswer,
-    receiveIceCandidate,
-    receiveCallEnd,
+  const {
 
-    sendCallEnd,
+  createConnection,
+  registerListeners,
 
-    closeConnection,
+  createOffer,
 
-  } = usePeerConnection();
+  receiveOffer,
+  receiveAnswer,
+  receiveIceCandidate,
+  receiveCameraState,
+  receiveCallEnd,
+
+  sendCallEnd,
+
+  closeConnection,
+
+} = usePeerConnection();
 
   /*
    * ----------------------------------------
@@ -153,6 +158,11 @@ export function useVideo() {
         receiveIceCandidate
       );
 
+      signalingService.subscribeCameraState(
+  roomId,
+  receiveCameraState
+);
+
       signalingService.subscribeCallEnd(
         roomId,
         receiveCallEnd
@@ -186,7 +196,9 @@ export function useVideo() {
 
     receiveIceCandidate,
 
-    receiveCallEnd,
+receiveCameraState,
+
+receiveCallEnd,
 
   ]);
 
@@ -384,29 +396,45 @@ export function useVideo() {
    */
 
   const toggleCamera =
-    useCallback(() => {
+  useCallback(() => {
 
-      if (cameraEnabled) {
+    if (!roomId) {
+      return;
+    }
 
-        mediaService.disableCamera();
+    const nextState = !cameraEnabled;
 
-      } else {
+    if (nextState) {
 
-        mediaService.enableCamera();
+      mediaService.enableCamera();
 
-      }
+    } else {
 
-      setCameraEnabled(
-        !cameraEnabled
-      );
+      mediaService.disableCamera();
 
-    }, [
+    }
 
-      cameraEnabled,
+    setCameraEnabled(nextState);
 
-      setCameraEnabled,
+    signalingService.sendCameraState({
 
-    ]);
+      roomId,
+
+      senderId: user!.userId,
+
+      enabled: nextState,
+
+    });
+
+  }, [
+
+    roomId,
+
+    cameraEnabled,
+
+    setCameraEnabled,
+
+  ]);
 
   /*
    * ----------------------------------------
@@ -526,7 +554,9 @@ useEffect(() => {
 
     cameraEnabled,
 
-    microphoneEnabled,
+remoteCameraEnabled,
+
+microphoneEnabled,
 
     speakerEnabled,
 

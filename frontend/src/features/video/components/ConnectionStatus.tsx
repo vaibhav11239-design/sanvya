@@ -1,3 +1,5 @@
+import { Wifi } from "lucide-react";
+
 import { useVideo } from "../hooks/useVideo";
 
 export default function ConnectionStatus() {
@@ -6,25 +8,40 @@ export default function ConnectionStatus() {
     status,
   } = useVideo();
 
-  const getStatusColor = () => {
+  const getStatus = () => {
 
     switch (status) {
 
       case "connected":
-        return "bg-green-500";
+        return {
+          color: "bg-emerald-500",
+          text: "Connected",
+        };
 
       case "connecting":
-        return "bg-yellow-500";
+        return {
+          color: "bg-amber-400 animate-pulse",
+          text: "Connecting",
+        };
 
       case "disconnected":
-        return "bg-red-500";
+        return {
+          color: "bg-red-500",
+          text: "Disconnected",
+        };
 
       default:
-        return "bg-gray-500";
+        return {
+          color: "bg-zinc-500",
+          text: "Waiting",
+        };
 
     }
 
   };
+
+  const current =
+    getStatus();
 
   return (
 
@@ -34,11 +51,14 @@ export default function ConnectionStatus() {
         items-center
         gap-3
         rounded-full
-        bg-black/70
+        border
+        border-white/10
+        bg-black/45
         px-5
         py-3
         text-white
-        backdrop-blur-md
+        shadow-xl
+        backdrop-blur-2xl
       "
     >
 
@@ -47,18 +67,24 @@ export default function ConnectionStatus() {
           h-3
           w-3
           rounded-full
-          ${getStatusColor()}
+          shadow-lg
+          ${current.color}
         `}
+      />
+
+      <Wifi
+        size={16}
+        className="text-white/70"
       />
 
       <span
         className="
           text-sm
           font-medium
-          capitalize
+          tracking-wide
         "
       >
-        {status}
+        {current.text}
       </span>
 
     </div>

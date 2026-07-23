@@ -16,6 +16,7 @@ import type {
   WebRTCAnswer,
   IceCandidateMessage,
   CallEndMessage,
+  CameraStateMessage,
 } from "@/shared/types/webrtc.types";
 
 export function usePeerConnection() {
@@ -25,7 +26,10 @@ export function usePeerConnection() {
   setRemoteStream,
   setLocalStream,
   setStatus,
+
   setCameraEnabled,
+  setRemoteCameraEnabled,
+
   setMicrophoneEnabled,
   setSpeakerEnabled,
 } = useVideoContext();
@@ -248,6 +252,38 @@ return connection;
       [user]
     );
 
+
+    /*
+ * ---------------------------------------
+ * Receive Camera State
+ * ---------------------------------------
+ */
+
+const receiveCameraState =
+  useCallback(
+    (message: CameraStateMessage) => {
+
+      if (
+        message.senderId === user?.userId
+      ) {
+        return;
+      }
+
+      console.log(
+        "📷 Remote Camera:",
+        message.enabled
+      );
+
+      setRemoteCameraEnabled(
+        message.enabled
+      );
+
+    },
+    [
+      user,
+      setRemoteCameraEnabled,
+    ]
+  );
   /*
    * ---------------------------------------
    * Send Call End
@@ -360,7 +396,8 @@ setStatus("idle");
       receiveOffer,
       receiveAnswer,
       receiveIceCandidate,
-      sendCallEnd,
+receiveCameraState,
+sendCallEnd,
       receiveCallEnd,
       closeConnection,
     }),
@@ -371,7 +408,8 @@ setStatus("idle");
       receiveOffer,
       receiveAnswer,
       receiveIceCandidate,
-      sendCallEnd,
+receiveCameraState,
+sendCallEnd,
       receiveCallEnd,
       closeConnection,
     ]

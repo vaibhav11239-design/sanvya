@@ -13,7 +13,14 @@ export interface VideoState {
   peerConnection: RTCPeerConnection | null;
 
   cameraEnabled: boolean;
+
+  /*
+   * Remote user's camera state
+   */
+  remoteCameraEnabled: boolean;
+
   microphoneEnabled: boolean;
+
   speakerEnabled: boolean;
 }
 
@@ -36,6 +43,13 @@ export interface VideoContextType extends VideoState {
   >;
 
   setCameraEnabled: React.Dispatch<
+    React.SetStateAction<boolean>
+  >;
+
+  /*
+   * Remote camera setter
+   */
+  setRemoteCameraEnabled: React.Dispatch<
     React.SetStateAction<boolean>
   >;
 

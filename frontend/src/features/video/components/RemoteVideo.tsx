@@ -6,6 +6,7 @@ export default function RemoteVideo() {
 
   const {
     remoteStream,
+    remoteCameraEnabled,
   } = useVideo();
 
   const videoRef =
@@ -15,7 +16,8 @@ export default function RemoteVideo() {
 
     if (
       videoRef.current &&
-      remoteStream
+      remoteStream &&
+      remoteCameraEnabled
     ) {
 
       videoRef.current.srcObject =
@@ -23,7 +25,10 @@ export default function RemoteVideo() {
 
     }
 
-  }, [remoteStream]);
+  }, [
+    remoteStream,
+    remoteCameraEnabled,
+  ]);
 
   return (
 
@@ -39,7 +44,8 @@ export default function RemoteVideo() {
     >
 
       {
-        remoteStream ? (
+        remoteStream &&
+        remoteCameraEnabled ? (
 
           <video
             ref={videoRef}
@@ -89,7 +95,11 @@ export default function RemoteVideo() {
                   font-semibold
                 "
               >
-                Waiting for Partner
+                {
+                  remoteStream
+                    ? "Camera Off"
+                    : "Waiting for Partner"
+                }
               </h2>
 
               <p
@@ -99,7 +109,11 @@ export default function RemoteVideo() {
                   text-white/50
                 "
               >
-                The video will appear once your partner joins.
+                {
+                  remoteStream
+                    ? "Your partner has turned off their camera."
+                    : "The video will appear once your partner joins."
+                }
               </p>
 
             </div>

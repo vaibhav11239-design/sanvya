@@ -27,10 +27,6 @@ export default function SearchingScreen() {
   const [messageIndex, setMessageIndex] =
     useState(0);
 
-  /*
-   * Prevent duplicate queue join.
-   */
-
   const joinedQueue =
     useRef(false);
 
@@ -64,50 +60,51 @@ export default function SearchingScreen() {
       return;
     }
 
-    /*
-     * Already joined queue.
-     */
-
     if (joinedQueue.current) {
       return;
     }
 
     joinedQueue.current = true;
 
-    if (!matchmakingWebSocketService.isSubscribed(user.userId)) {
+    if (
+      !matchmakingWebSocketService.isSubscribed(
+        user.userId
+      )
+    ) {
 
-    matchmakingWebSocketService.connect(() => {
+      matchmakingWebSocketService.connect(() => {
 
         matchmakingWebSocketService.subscribeToMatch(
-            user.userId,
-            (match) => {
-                console.log("🎉 Match callback fired");
-                console.log(match);
+          user.userId,
+          (match) => {
 
-                joinedQueue.current = false;
+            joinedQueue.current = false;
 
-                setRoomId(match.roomId);
+            setRoomId(match.roomId);
 
-                console.log("➡ Setting matched");
+            setStep("matched");
 
-                setStep("matched");
-            }
+          }
         );
-        console.log("📨 Joining queue...");
 
         matchmakingWebSocketService.joinQueue(user);
 
-    });
+      });
 
-}
+    }
 
     return () => {
-        joinedQueue.current = false;
 
-        if (user) {
-            matchmakingWebSocketService.leaveQueue(user.userId);
-            matchmakingWebSocketService.unsubscribe(user.userId);
-        }
+      joinedQueue.current = false;
+
+      matchmakingWebSocketService.leaveQueue(
+        user.userId
+      );
+
+      matchmakingWebSocketService.unsubscribe(
+        user.userId
+      );
+
     };
 
   }, [
@@ -118,65 +115,161 @@ export default function SearchingScreen() {
 
   return (
 
-    <main className="relative z-10 flex min-h-screen items-center justify-center px-6">
+    <main
+      className="
+        relative
+        flex
+        min-h-screen
+        items-center
+        justify-center
+        overflow-hidden
+        bg-[#030712]
+        px-6
+      "
+    >
+
+      {/* Background Glow */}
+
+      <div
+        className="
+          absolute
+          left-1/2
+          top-1/2
+          h-[650px]
+          w-[650px]
+          -translate-x-1/2
+          -translate-y-1/2
+          rounded-full
+          bg-cyan-500/10
+          blur-[160px]
+        "
+      />
 
       <Card
         className="
+          relative
+          z-20
           w-full
-          max-w-3xl
-          overflow-hidden
-          rounded-3xl
+          max-w-2xl
+          rounded-[34px]
+          border
+          border-white/10
+          bg-black/40
           p-14
           text-center
+          shadow-[0_35px_90px_rgba(0,0,0,0.45)]
+          backdrop-blur-3xl
         "
       >
 
         <SearchingAnimation />
 
-        <h2
-          className="
-            mt-4
-            text-5xl
-            font-bold
-            text-white
-          "
-        >
-          Finding Someone...
-        </h2>
+        <div className="mt-8">
 
-        <p
-          className="
-            mt-5
-            h-8
-            text-lg
-            text-cyan-300
-          "
-        >
-          {messages[messageIndex]}
-        </p>
+          <p
+            className="
+              text-sm
+              uppercase
+              tracking-[0.35em]
+              text-cyan-400
+            "
+          >
+            SANVYA
+          </p>
+
+          <h1
+            className="
+              mt-3
+              text-5xl
+              font-bold
+              leading-tight
+              text-white
+            "
+          >
+            Finding your next conversation
+          </h1>
+
+          <p
+            className="
+              mt-5
+              h-7
+              text-lg
+              text-cyan-300
+            "
+          >
+            {messages[messageIndex]}
+          </p>
+
+        </div>
+
+        {/* Progress */}
+
+        <div className="mt-12">
+
+          <div
+            className="
+              mb-3
+              flex
+              items-center
+              justify-between
+              text-sm
+              text-white/60
+            "
+          >
+            <span>Matching</span>
+
+            <span>
+              {Math.round(progress)}%
+            </span>
+          </div>
+
+          <div
+            className="
+              h-2.5
+              overflow-hidden
+              rounded-full
+              bg-white/10
+            "
+          >
+
+            <div
+              className="
+                h-full
+                rounded-full
+                bg-gradient-to-r
+                from-cyan-400
+                via-sky-400
+                to-indigo-500
+                transition-all
+                duration-700
+              "
+              style={{
+                width: `${progress}%`,
+              }}
+            />
+
+          </div>
+
+        </div>
+
+        {/* Bottom Info */}
 
         <div
           className="
             mt-10
-            h-2
-            overflow-hidden
-            rounded-full
-            bg-white/10
+            flex
+            justify-center
+            gap-8
+            text-sm
+            text-white/55
           "
         >
 
-          <div
-            className="
-              h-full
-              rounded-full
-              bg-cyan-400
-              transition-all
-              duration-700
-            "
-            style={{
-              width: `${progress}%`,
-            }}
-          />
+          <div>🔒 End-to-End Secure</div>
+
+          <div>⚡ Instant Matchmaking</div>
+
+          <div>🌍 Anonymous</div>
 
         </div>
 

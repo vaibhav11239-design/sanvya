@@ -1,6 +1,7 @@
 package com.sanvya.backend.webrtc.controller;
 
 import com.sanvya.backend.webrtc.dto.CallEndMessage;
+import com.sanvya.backend.webrtc.dto.CameraStateMessage;
 import com.sanvya.backend.webrtc.dto.IceCandidateMessage;
 import com.sanvya.backend.webrtc.dto.WebRTCAnswer;
 import com.sanvya.backend.webrtc.dto.WebRTCOffer;
@@ -28,10 +29,6 @@ public class WebRTCController {
     @MessageMapping("/webrtc.offer")
     public void offer(WebRTCOffer offer) {
 
-        System.out.println(
-                "📤 Offer : " + offer.getRoomId()
-        );
-
         messagingTemplate.convertAndSend(
                 "/topic/webrtc/" + offer.getRoomId() + "/offer",
                 offer
@@ -47,10 +44,6 @@ public class WebRTCController {
     @MessageMapping("/webrtc.answer")
     public void answer(WebRTCAnswer answer) {
 
-        System.out.println(
-                "📤 Answer : " + answer.getRoomId()
-        );
-
         messagingTemplate.convertAndSend(
                 "/topic/webrtc/" + answer.getRoomId() + "/answer",
                 answer
@@ -59,20 +52,31 @@ public class WebRTCController {
 
     /*
      * ----------------------------------------
-     * ICE Candidate
+     * ICE
      * ----------------------------------------
      */
 
     @MessageMapping("/webrtc.ice")
     public void ice(IceCandidateMessage candidate) {
 
-        System.out.println(
-                "🧊 ICE : " + candidate.getRoomId()
-        );
-
         messagingTemplate.convertAndSend(
                 "/topic/webrtc/" + candidate.getRoomId() + "/ice",
                 candidate
+        );
+    }
+
+    /*
+     * ----------------------------------------
+     * Camera State
+     * ----------------------------------------
+     */
+
+    @MessageMapping("/webrtc.camera")
+    public void camera(CameraStateMessage message) {
+
+        messagingTemplate.convertAndSend(
+                "/topic/webrtc/" + message.getRoomId() + "/camera",
+                message
         );
     }
 
@@ -84,10 +88,6 @@ public class WebRTCController {
 
     @MessageMapping("/webrtc.end")
     public void end(CallEndMessage message) {
-
-        System.out.println(
-                "📴 Call End : " + message.getRoomId()
-        );
 
         messagingTemplate.convertAndSend(
                 "/topic/webrtc/" + message.getRoomId() + "/end",
