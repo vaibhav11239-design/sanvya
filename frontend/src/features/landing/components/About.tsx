@@ -5,21 +5,18 @@ import { motion } from "framer-motion";
 const cards = [
   {
     title: "Nearby Batchmates",
-    text: "Discover fellow Infoscions around you instantly and build genuine friendships from your very first day on campus.",
+    text: "Meet nearby Infoscions and build meaningful friendships from your very first day.",
     icon: "👥",
-    color: "cyan",
   },
   {
     title: "Anonymous by Choice",
-    text: "Your identity stays private until you decide otherwise. Connect comfortably without any pressure.",
+    text: "Stay anonymous until you're ready to reveal yourself and connect with confidence.",
     icon: "🔒",
-    color: "violet",
   },
   {
     title: "Beyond Networking",
-    text: "Find teammates, study partners, gym buddies, travel companions and people who share your interests.",
+    text: "Find teammates, study partners, gym buddies and people who truly share your interests.",
     icon: "🚀",
-    color: "emerald",
   },
 ];
 
@@ -42,12 +39,12 @@ export default function About() {
         relative
         overflow-hidden
         px-5
-        py-28
+        py-36
         sm:px-8
         lg:px-12
       "
     >
-      {/* Floating Background */}
+      {/* Background Floating Words */}
 
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         {floatingWords.map((word, index) => (
@@ -55,16 +52,17 @@ export default function About() {
             key={word}
             className="
               absolute
+              select-none
               text-sm
-              font-medium
+              font-semibold
               uppercase
               tracking-[0.35em]
-              text-cyan-300/[0.05]
-              select-none
+              text-cyan-300/[0.08]
+              blur-[0.3px]
             "
             style={{
               top: `${10 + index * 10}%`,
-              left: index % 2 === 0 ? "6%" : "78%",
+              left: index % 2 === 0 ? "6%" : "80%",
             }}
           >
             {word}
@@ -111,7 +109,7 @@ export default function About() {
 
           <h2
             className="
-              mt-8
+              mt-10
               text-4xl
               font-black
               leading-tight
@@ -140,8 +138,8 @@ export default function About() {
           <p
             className="
               mx-auto
-              mt-8
-              max-w-3xl
+              mt-10
+              max-w-2xl
               text-lg
               leading-9
               text-slate-400
@@ -151,16 +149,15 @@ export default function About() {
             <span className="font-semibold text-cyan-300">
               {" "}Infoscions{" "}
             </span>
-            through meaningful conversations, shared interests and genuine
+            through meaningful conversations, shared interests, and genuine
             friendships—making your Infosys journey memorable from day one.
           </p>
         </motion.div>
-
-        <div
+                <div
           className="
-            mt-24
+            mt-28
             grid
-            gap-8
+            gap-10
             md:grid-cols-2
             xl:grid-cols-3
           "
@@ -190,16 +187,16 @@ export default function About() {
                 group
                 relative
                 overflow-hidden
-                rounded-[32px]
+                rounded-[36px]
                 border
                 border-white/10
                 bg-white/[0.04]
-                p-9
+                p-10
                 backdrop-blur-3xl
                 transition-all
                 duration-500
                 hover:border-cyan-300/30
-                hover:shadow-[0_0_60px_rgba(34,211,238,0.15)]
+                hover:shadow-[0_0_70px_rgba(34,211,238,0.18)]
               "
             >
               <div
@@ -211,26 +208,26 @@ export default function About() {
                   via-transparent
                   to-violet-400/5
                   opacity-0
-                  transition
+                  transition-opacity
                   duration-500
                   group-hover:opacity-100
                 "
               />
 
-              <div className="relative z-10">
+              <div className="relative z-10 flex h-full flex-col">
                 <div
                   className="
                     mb-8
                     flex
-                    h-18
-                    w-18
+                    h-20
+                    w-20
                     items-center
                     justify-center
                     rounded-3xl
                     border
                     border-white/10
                     bg-white/5
-                    text-4xl
+                    text-5xl
                   "
                 >
                   {card.icon}
@@ -243,6 +240,8 @@ export default function About() {
                 <p
                   className="
                     mt-5
+                    flex-1
+                    text-lg
                     leading-8
                     text-slate-400
                   "
@@ -253,7 +252,8 @@ export default function About() {
             </motion.div>
           ))}
         </div>
-                <motion.div
+
+        <motion.div
           initial={{
             opacity: 0,
             y: 50,
@@ -270,19 +270,19 @@ export default function About() {
             delay: 0.2,
           }}
           className="
-            mt-24
+            mt-32
             overflow-hidden
-            rounded-[40px]
+            rounded-[44px]
             border
             border-white/10
             bg-gradient-to-r
             from-cyan-500/10
             via-white/[0.04]
             to-violet-500/10
-            p-8
+            p-10
             text-center
             backdrop-blur-3xl
-            sm:p-12
+            sm:p-14
             lg:p-16
           "
         >
@@ -295,6 +295,7 @@ export default function About() {
             "
           >
             Built Around the
+
             <span
               className="
                 bg-gradient-to-r
@@ -305,34 +306,38 @@ export default function About() {
                 text-transparent
               "
             >
-              {" "}Infosys Journey
+              {" "}
+              Infosys Journey
             </span>
           </h3>
 
           <p
             className="
               mx-auto
-              mt-6
-              max-w-3xl
+              mt-8
+              max-w-2xl
               text-lg
               leading-9
               text-slate-300
             "
           >
-            Whether you're attending your first induction session,
-            preparing for assessments, joining hackathons, exploring the
-            campus, or simply looking for meaningful friendships,
-            <span className="font-semibold text-cyan-300">
-              {" "}SĀNVYA{" "}
-            </span>
-            helps every Infoscion find the right people at the right time.
-          </p>
+            Whether you're attending induction, preparing for
+            assessments, joining hackathons, exploring the campus,
+            or simply looking for meaningful friendships,
 
-          <div
+            <span className="font-semibold text-cyan-300">
+              {" "}
+              SĀNVYA{" "}
+            </span>
+
+            helps every Infoscion find the right people at the
+            right time.
+          </p>
+                    <div
             className="
-              mt-12
+              mt-16
               grid
-              gap-6
+              gap-8
               sm:grid-cols-2
               lg:grid-cols-4
             "
@@ -362,15 +367,19 @@ export default function About() {
                   border
                   border-white/10
                   bg-white/[0.04]
-                  p-6
+                  p-7
                   backdrop-blur-xl
+                  transition-all
+                  duration-300
+                  hover:-translate-y-1
+                  hover:border-cyan-300/25
                 "
               >
-                <h4 className="text-3xl font-black text-cyan-300">
+                <h4 className="text-4xl font-black text-cyan-300">
                   {item.value}
                 </h4>
 
-                <p className="mt-2 text-sm text-slate-400">
+                <p className="mt-3 text-sm text-slate-400">
                   {item.label}
                 </p>
               </div>

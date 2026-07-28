@@ -31,8 +31,8 @@ export default function HeroSection() {
         justify-center
         overflow-hidden
         px-5
-        pt-28
-        pb-20
+        pt-36
+        pb-32
         sm:px-8
         lg:px-12
       "
@@ -50,7 +50,7 @@ export default function HeroSection() {
               font-semibold
               uppercase
               tracking-[0.35em]
-              text-cyan-300/[0.05]
+              text-cyan-300/[0.08]
               blur-[0.3px]
               animate-pulse
             "
@@ -71,34 +71,34 @@ export default function HeroSection() {
           relative
           z-10
           w-full
-          max-w-6xl
+          max-w-7xl
           overflow-hidden
-          rounded-[38px]
+          rounded-[42px]
           border
           border-white/10
           bg-white/[0.04]
-          px-8
-          py-14
+          px-10
+          py-24
           text-center
           shadow-[0_0_120px_rgba(0,255,255,0.08)]
           backdrop-blur-3xl
-          sm:px-12
-          sm:py-16
+          sm:px-16
+          sm:py-24
           lg:px-20
-          lg:py-20
+          lg:py-28
         "
       >
         <GlassShine />
 
         <HeroBadge />
 
-        <div className="mt-10">
+        <div className="mt-14">
           <HeroTitle />
         </div>
 
         <p
           className="
-            mt-8
+            mt-10
             bg-gradient-to-r
             from-cyan-300
             via-white
@@ -107,152 +107,122 @@ export default function HeroSection() {
             text-2xl
             font-semibold
             text-transparent
-            sm:text-3xl
+            sm:text-4xl
           "
         >
           Welcome, Future Infoscions.
         </p>
 
         <p
-          className="
-            mt-5
-            text-lg
-            font-medium
-            tracking-wide
-            text-slate-300
-            sm:text-xl
-          "
-        >
-          Connect • Collaborate • Grow Together
-        </p>
+  className="
+    mx-auto
+    mt-10
+    max-w-3xl
+    text-lg
+    leading-9
+    text-slate-400
+  "
+>
+  <span className="font-semibold text-cyan-300">
+    SĀNVYA
+  </span>{" "}
+  helps Infoscions discover nearby batchmates, build genuine
+  friendships, collaborate during training, and stay anonymous
+  until they're ready.
+</p>
 
-        <p
-          className="
-            mx-auto
-            mt-8
-            max-w-3xl
-            text-base
-            leading-9
-            text-slate-400
-            sm:text-lg
-          "
-        >
-          <span className="font-semibold text-cyan-300">
-            SĀNVYA
-          </span>{" "}
-          is an exclusive networking platform built for{" "}
-          <span className="font-semibold text-white">
-            Infoscions
-          </span>{" "}
-          to discover nearby batchmates, build meaningful friendships,
-          collaborate during training, and create unforgettable memories
-          throughout their Infosys journey while keeping every interaction
-          private, meaningful and completely under your control.
-        </p>
-
-        <div className="mt-14">
+       <div className="mt-16">
           <HeroButtons />
         </div>
 
         <div
           className="
-            mt-12
-            flex
-            flex-wrap
-            justify-center
-            gap-3
-          "
-        >
-          <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-5 py-2 text-sm text-cyan-300 backdrop-blur-xl">
-            📍 Nearby Batchmates
-          </span>
-
-          <span className="rounded-full border border-violet-400/20 bg-violet-400/10 px-5 py-2 text-sm text-violet-300 backdrop-blur-xl">
-            🔒 Anonymous First
-          </span>
-
-          <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-5 py-2 text-sm text-emerald-300 backdrop-blur-xl">
-            🤝 Real Community
-          </span>
-        </div>
-
-        <div
-          className="
-            mt-14
+            mt-24
             grid
-            gap-6
+            items-stretch
+            gap-8
             md:grid-cols-3
           "
         >
                     <div
-            className="
-              rounded-3xl
-              border
-              border-cyan-400/15
-              bg-gradient-to-br
-              from-cyan-400/10
-              to-cyan-400/5
-              p-7
-              text-left
-              backdrop-blur-xl
-              transition-all
-              duration-300
-              hover:-translate-y-1
-              hover:border-cyan-300/30
-            "
-          >
-            <div className="mb-5 text-4xl">📍</div>
+                      className="
+                        flex
+                        min-h-[240px]
+                        flex-col
+                        justify-between
+                        rounded-3xl
+                        border
+                        border-cyan-400/15
+                        bg-gradient-to-br
+                        from-cyan-400/10
+                        to-cyan-400/5
+                        p-8
+                        text-left
+                        backdrop-blur-xl
+                        transition-all
+                        duration-300
+                        hover:-translate-y-1
+                        hover:border-cyan-300/30
+                      "
+                    >
+            <div className="mb-5 text-5xl">📍</div>
 
             <h3 className="text-xl font-semibold text-cyan-300">
               Nearby Batchmates
             </h3>
 
             <p className="mt-4 leading-7 text-slate-400">
-              Instantly discover Infoscions around you during training,
-              connect naturally, and build friendships that last far
-              beyond campus.
+              Meet nearby Infoscions and
+              build lasting friendships.
             </p>
           </div>
 
           <div
-            className="
-              rounded-3xl
-              border
-              border-violet-400/15
-              bg-gradient-to-br
-              from-violet-400/10
-              to-violet-400/5
-              p-7
-              text-left
-              backdrop-blur-xl
-              transition-all
-              duration-300
-              hover:-translate-y-1
-              hover:border-violet-300/30
-            "
-          >
-            <div className="mb-5 text-4xl">🔒</div>
+                className="
+                  flex
+                  min-h-[240px]
+                  flex-col
+                  justify-between
+                  rounded-3xl
+                  border
+                  border-violet-400/15
+                  bg-gradient-to-br
+                  from-violet-400/10
+                  to-violet-400/5
+                  p-8
+                  text-left
+                  backdrop-blur-xl
+                  transition-all
+                  duration-300
+                  hover:-translate-y-1
+                  hover:border-violet-300/30
+                "
+              >
+            <div className="mb-5 text-5xl">🔒</div>
 
             <h3 className="text-xl font-semibold text-violet-300">
               Anonymous First
             </h3>
 
             <p className="mt-4 leading-7 text-slate-400">
-              Your identity stays private until you decide otherwise,
-              creating genuine conversations without pressure or
-              unnecessary judgment.
+              Meet teammates, study partners
+              and lifelong friends.
             </p>
           </div>
 
           <div
             className="
+              flex
+              min-h-[240px]
+              flex-col
+              justify-between
               rounded-3xl
               border
               border-emerald-400/15
               bg-gradient-to-br
               from-emerald-400/10
               to-emerald-400/5
-              p-7
+              p-8
               text-left
               backdrop-blur-xl
               transition-all
@@ -261,35 +231,34 @@ export default function HeroSection() {
               hover:border-emerald-300/30
             "
           >
-            <div className="mb-5 text-4xl">🤝</div>
+            <div className="mb-5 text-5xl">🤝</div>
 
             <h3 className="text-xl font-semibold text-emerald-300">
               Real Community
             </h3>
 
             <p className="mt-4 leading-7 text-slate-400">
-              Find study partners, teammates, sports buddies,
-              hackathon groups, travel companions, and lifelong
-              friends—all in one trusted community.
+              Meet teammates, study partners
+              and lifelong friends.
             </p>
           </div>
         </div>
 
         <div
           className="
-            mt-16
+            mt-32
             grid
             grid-cols-2
-            gap-8
+            gap-12
             border-t
-            border-white/10
-            pt-10
+            border-white/5
+            pt-14
             text-center
             sm:grid-cols-4
           "
         >
           <div>
-            <h3 className="text-3xl font-bold text-cyan-300">
+            <h3 className="text-4xl font-bold text-cyan-300">
               100%
             </h3>
             <p className="mt-2 text-sm text-slate-400">
@@ -298,7 +267,7 @@ export default function HeroSection() {
           </div>
 
           <div>
-            <h3 className="text-3xl font-bold text-violet-300">
+            <h3 className="text-4xl font-bold text-violet-300">
               Private
             </h3>
             <p className="mt-2 text-sm text-slate-400">
@@ -307,7 +276,7 @@ export default function HeroSection() {
           </div>
 
           <div>
-            <h3 className="text-3xl font-bold text-emerald-300">
+            <h3 className="text-4xl font-bold text-emerald-300">
               Nearby
             </h3>
             <p className="mt-2 text-sm text-slate-400">
@@ -316,7 +285,7 @@ export default function HeroSection() {
           </div>
 
           <div>
-            <h3 className="text-3xl font-bold text-amber-300">
+            <h3 className="text-4xl font-bold text-amber-300">
               24×7
             </h3>
             <p className="mt-2 text-sm text-slate-400">
