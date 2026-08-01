@@ -18,6 +18,7 @@ class StompManager {
 
   private connected = false;
 
+  
   constructor() {
     this.client = new Client({
       webSocketFactory: () => new SockJS(SOCKET_URL),
