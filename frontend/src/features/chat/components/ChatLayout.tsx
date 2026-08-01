@@ -15,8 +15,10 @@ import MessageInput from "./MessageInput";
 import LeaveDialog from "./LeaveDialog";
 
 export default function ChatLayout() {
+
   const {
     messages,
+    status,
     sendMessage,
     leaveChat,
   } = useChat();
@@ -34,6 +36,7 @@ export default function ChatLayout() {
     useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+
     bottomRef.current?.scrollIntoView({
       behavior:
         messages.length < 2
@@ -41,18 +44,17 @@ export default function ChatLayout() {
           : "smooth",
       block: "end",
     });
+
   }, [messages]);
 
-  const strangerLeft = messages.some(
-    (message) =>
-      message.type ===
-      "STRANGER_LEFT"
-  );
+  const strangerLeft =
+    status === "STRANGER_LEFT";
 
   const chatDisabled =
     strangerLeft;
 
   function handleSend() {
+
     if (chatDisabled) return;
 
     if (!text.trim()) return;
@@ -60,6 +62,7 @@ export default function ChatLayout() {
     sendMessage(text);
 
     setText("");
+
   }
 
   function handleLeave() {
@@ -71,47 +74,63 @@ export default function ChatLayout() {
   }
 
   function confirmLeave() {
+
     setShowLeaveDialog(false);
 
     leaveChat();
+
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#030712] px-6 py-8">
-
+        <main
+      className="
+        relative
+        flex
+        min-h-screen
+        items-center
+        justify-center
+        overflow-hidden
+        bg-[#030712]
+        px-6
+        py-8
+      "
+    >
       <BackgroundEffects />
 
       <Card
         className="
           relative
           z-10
-          h-[90vh]
+          h-[92vh]
+          min-h-[760px]
           w-full
-          max-w-7xl
+          max-w-[1600px]
           overflow-hidden
-          rounded-[34px]
+          rounded-[36px]
           border
           border-white/10
-          bg-black/30
+          bg-[#0B1120]/60
           p-0
-          shadow-[0_35px_100px_rgba(0,0,0,.45)]
+          shadow-[0_40px_120px_rgba(0,0,0,.55)]
           backdrop-blur-3xl
         "
       >
-
         <div
           className="
             grid
             h-full
             min-h-0
-            grid-cols-[330px_1fr]
+            grid-cols-[300px_minmax(0,1fr)]
           "
         >
+          {/* Sidebar */}
 
           <ChatSidebar
             strangerLeft={strangerLeft}
             onLeave={handleLeave}
           />
+
+          {/* Chat Area */}
 
           <section
             className="
@@ -119,59 +138,58 @@ export default function ChatLayout() {
               h-full
               min-h-0
               flex-col
+              overflow-hidden
+              px-5
             "
           >
+            {/* Header */}
 
             <ChatHeader
-              strangerLeft={
-                strangerLeft
-              }
+              strangerLeft={strangerLeft}
             />
 
-            <MessagesContainer
-              messages={messages}
-              currentUserId={
-                user?.userId
-              }
-              strangerLeft={
-                strangerLeft
-              }
-              bottomRef={
-                bottomRef
-              }
-            />
+            {/* Messages */}
 
-            <MessageInput
-              value={text}
-              disabled={
-                chatDisabled
-              }
-              onChange={
-                setText
-              }
-              onSend={
-                handleSend
-              }
-            />
+            <div
+              className="
+                flex-1
+                min-h-0
+                overflow-hidden
+              "
+            >
+              <MessagesContainer
+                messages={messages}
+                currentUserId={user?.userId}
+                strangerLeft={strangerLeft}
+                bottomRef={bottomRef}
+              />
+            </div>
 
+            {/* Input */}
+
+            <div
+              className="
+                shrink-0
+                pt-2
+                pb-4
+              "
+            >
+              <MessageInput
+                value={text}
+                disabled={chatDisabled}
+                onChange={setText}
+                onSend={handleSend}
+              />
+            </div>
           </section>
-
         </div>
 
         <LeaveDialog
-          open={
-            showLeaveDialog
-          }
-          onCancel={
-            cancelLeave
-          }
-          onConfirm={
-            confirmLeave
-          }
+          open={showLeaveDialog}
+          onCancel={cancelLeave}
+          onConfirm={confirmLeave}
         />
-
       </Card>
-
-    </main>
+          </main>
   );
 }

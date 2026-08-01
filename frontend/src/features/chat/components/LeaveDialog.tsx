@@ -35,18 +35,17 @@ export default function LeaveDialog({
         className="
           relative
           w-full
-          max-w-md
+          max-w-[430px]
           overflow-hidden
-          rounded-[32px]
+          rounded-[34px]
           border
           border-white/10
           bg-[#0B1120]/95
           p-8
           shadow-[0_35px_100px_rgba(0,0,0,.45)]
-          backdrop-blur-3xl
-        "
-      >
-        {/* Background Glow */}
+          backdrop-blur-3xl"
+        >
+        {/* Ambient Glow */}
 
         <div
           className="
@@ -85,16 +84,16 @@ export default function LeaveDialog({
               <div
                 className="
                   flex
-                  h-14
-                  w-14
+                  h-16
+                  w-16
                   items-center
                   justify-center
-                  rounded-2xl
+                  rounded-full
                   bg-red-500/10
                 "
               >
                 <AlertTriangle
-                  size={28}
+                  size={30}
                   className="text-red-400"
                 />
               </div>
@@ -103,7 +102,7 @@ export default function LeaveDialog({
 
                 <p
                   className="
-                    text-xs
+                    text-[11px]
                     uppercase
                     tracking-[0.35em]
                     text-red-400
@@ -114,7 +113,7 @@ export default function LeaveDialog({
 
                 <h2
                   className="
-                    mt-2
+                    mt-1
                     text-3xl
                     font-bold
                     text-white
@@ -152,58 +151,83 @@ export default function LeaveDialog({
 
           <p
             className="
-              mt-8
-              leading-8
+              mt-7
+              leading-7
               text-slate-400
             "
           >
-            Leaving this conversation will permanently end your
-            anonymous session. This action cannot be undone and
-            your current messages won't be recoverable.
+            Leaving will immediately end this anonymous conversation.
+            Once you leave, you won't be able to reconnect with this stranger.
           </p>
 
-          {/* Info Box */}
+          {/* Features */}
+
+          <div className="mt-7 space-y-4">
+
+            {[
+              "Your identity always remains anonymous.",
+              "Messages cannot be recovered later.",
+              "You can start a new conversation anytime.",
+            ].map((item) => (
+
+              <div
+                key={item}
+                className="flex items-center gap-3"
+              >
+
+                <div
+                  className="
+                    h-2
+                    w-2
+                    rounded-full
+                    bg-cyan-300
+                  "
+                />
+
+                <span
+                  className="
+                    text-sm
+                    text-slate-300
+                  "
+                >
+                  {item}
+                </span>
+
+              </div>
+
+            ))}
+
+          </div>
+
+          {/* Divider */}
 
           <div
             className="
               mt-8
-              rounded-2xl
-              border
-              border-yellow-500/20
-              bg-yellow-500/10
-              p-4
+              h-px
+              bg-white/10
             "
-          >
-            <p
-              className="
-                text-sm
-                leading-7
-                text-yellow-200
-              "
-            >
-              Your privacy remains protected even after leaving.
-              No chat history or personal identity is stored.
-            </p>
-          </div>
+          />
 
           {/* Buttons */}
 
-          <div className="mt-10 flex gap-4">
+          <div className="mt-8 flex gap-4">
 
             <button
               onClick={onCancel}
               className="
                 flex-1
-                rounded-2xl
+                rounded-3xl
                 border
                 border-white/10
                 bg-white/[0.05]
-                py-3.5
+                py-4
                 font-medium
                 text-white
                 transition-all
                 duration-300
                 hover:bg-white/10
+                hover:border-cyan-300/20
               "
             >
               Stay Here
@@ -217,11 +241,11 @@ export default function LeaveDialog({
                 items-center
                 justify-center
                 gap-2
-                rounded-2xl
+                rounded-3xl
                 bg-gradient-to-r
                 from-red-500
                 to-red-600
-                py-3.5
+                py-4
                 font-semibold
                 text-white
                 shadow-[0_12px_35px_rgba(239,68,68,.35)]
@@ -233,7 +257,9 @@ export default function LeaveDialog({
               "
             >
               <LogOut size={18} />
+
               Leave Chat
+
             </button>
 
           </div>

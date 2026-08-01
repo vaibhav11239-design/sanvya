@@ -25,37 +25,37 @@ export default function MessagesContainer({
   strangerLeft,
   bottomRef,
 }: MessagesContainerProps) {
+
   const visibleMessages = messages.filter(
-    (message) => message.type !== "STRANGER_LEFT"
+    (message) =>
+      message.type !== "STRANGER_LEFT"
   );
 
   return (
+
     <div
       className="
         relative
         flex-1
-        min-h-0
         overflow-y-auto
-        scroll-smooth
-        px-8
+        px-10
         py-8
+        scroll-smooth
       "
     >
 
-      {/* Background Pattern */}
+      {/* Background */}
 
       <div
         className="
           pointer-events-none
           absolute
           inset-0
-          opacity-[0.035]
+          opacity-[0.025]
           [background-image:radial-gradient(circle_at_center,white_1px,transparent_1px)]
           [background-size:28px_28px]
         "
       />
-
-      {/* Glow */}
 
       <div
         className="
@@ -68,12 +68,12 @@ export default function MessagesContainer({
           -translate-x-1/2
           -translate-y-1/2
           rounded-full
-          bg-cyan-500/[0.04]
-          blur-[150px]
+          bg-cyan-500/5
+          blur-[170px]
         "
       />
 
-      {/* Stranger Left Overlay */}
+      {/* Stranger Left */}
 
       {strangerLeft && (
 
@@ -81,12 +81,12 @@ export default function MessagesContainer({
           className="
             absolute
             inset-0
-            z-20
+            z-30
             flex
             items-center
             justify-center
             bg-black/70
-            backdrop-blur-lg
+            backdrop-blur-xl
           "
         >
 
@@ -94,13 +94,13 @@ export default function MessagesContainer({
             className="
               w-full
               max-w-xl
-              rounded-[32px]
+              rounded-3xl
               border
               border-white/10
-              bg-[#0B1120]/95
+              bg-[#0B1120]
               p-10
               text-center
-              shadow-[0_30px_90px_rgba(0,0,0,.45)]
+              shadow-2xl
             "
           >
 
@@ -126,7 +126,7 @@ export default function MessagesContainer({
 
             <h2
               className="
-                mt-8
+                mt-7
                 text-4xl
                 font-bold
                 text-white
@@ -138,26 +138,25 @@ export default function MessagesContainer({
             <p
               className="
                 mt-5
-                text-lg
-                leading-8
                 text-slate-400
+                leading-8
               "
             >
-              Your anonymous conversation has
-              ended.
+              Your anonymous conversation
+              has ended.
             </p>
 
             <p
               className="
                 mt-3
                 text-sm
-                leading-7
                 text-slate-500
+                leading-7
               "
             >
               You can safely leave this chat.
-              Support for finding another
-              stranger will be added soon.
+              Finding another stranger will
+              be available soon.
             </p>
 
           </div>
@@ -165,8 +164,7 @@ export default function MessagesContainer({
         </div>
 
       )}
-
-      {/* Empty State */}
+            {/* Empty State */}
 
       {visibleMessages.length === 0 && (
 
@@ -191,11 +189,10 @@ export default function MessagesContainer({
                 justify-center
                 rounded-full
                 bg-cyan-500/10
+                text-3xl
               "
             >
-
               💬
-
             </div>
 
             <h2
@@ -212,7 +209,6 @@ export default function MessagesContainer({
             <p
               className="
                 mt-3
-                max-w-md
                 text-slate-400
                 leading-7
               "
@@ -233,13 +229,19 @@ export default function MessagesContainer({
         className="
           relative
           z-10
-          space-y-6
+          mx-auto
+          flex
+          w-full
+          max-w-4xl
+          flex-col
+          gap-4
         "
-      >        {visibleMessages.map((message) => {
+      >
+
+        {visibleMessages.map((message) => {
 
           const isMe =
-            message.senderId ===
-            currentUserId;
+            message.senderId === currentUserId;
 
           return (
 
@@ -256,7 +258,7 @@ export default function MessagesContainer({
         <div ref={bottomRef} />
 
       </div>
+          </div>
 
-    </div>
   );
 }

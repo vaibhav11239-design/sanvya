@@ -22,22 +22,24 @@ export default function ChatHeader({
         justify-between
         border-b
         border-white/10
-        bg-white/[0.03]
+        bg-[#0B1220]/70
         px-8
-        py-6
+        py-5
         backdrop-blur-3xl
       "
     >
       {/* Left */}
 
-      <div className="flex items-center gap-5">
+      <div className="flex items-center gap-4">
+
+        {/* Avatar */}
 
         <div
           className="
             relative
             flex
-            h-16
-            w-16
+            h-14
+            w-14
             items-center
             justify-center
             rounded-full
@@ -45,10 +47,10 @@ export default function ChatHeader({
             from-cyan-400
             via-sky-400
             to-blue-500
-            text-xl
+            text-lg
             font-bold
             text-black
-            shadow-[0_0_35px_rgba(34,211,238,.35)]
+            shadow-[0_0_25px_rgba(34,211,238,.30)]
           "
         >
           A
@@ -57,27 +59,29 @@ export default function ChatHeader({
             <span
               className="
                 absolute
-                bottom-1
-                right-1
-                h-4
-                w-4
+                bottom-0.5
+                right-0.5
+                h-3.5
+                w-3.5
                 rounded-full
                 border-2
-                border-[#08101C]
+                border-[#0B1220]
                 bg-emerald-400
                 animate-pulse
               "
             />
           )}
-
         </div>
+
+        {/* User Info */}
 
         <div>
 
           <h2
             className="
-              text-2xl
-              font-bold
+              text-[30px]
+              font-semibold
+              leading-none
               text-white
             "
           >
@@ -91,6 +95,7 @@ export default function ChatHeader({
               items-center
               gap-2
               text-sm
+              font-medium
               ${
                 strangerLeft
                   ? "text-red-400"
@@ -98,50 +103,51 @@ export default function ChatHeader({
               }
             `}
           >
-
             {strangerLeft ? (
-              <WifiOff size={16} />
+              <WifiOff size={15} />
             ) : (
-              <Wifi size={16} />
+              <Wifi size={15} />
             )}
 
             {strangerLeft
               ? "Offline"
               : "Online"}
-
           </div>
 
         </div>
 
       </div>
 
-      {/* Right */}
+      {/* Encryption Badge */}
 
       <div
         className="
           flex
           items-center
           gap-3
-          rounded-2xl
+          rounded-xl
           border
-          border-cyan-400/20
+          border-cyan-500/20
           bg-cyan-500/10
-          px-5
-          py-3
-          text-cyan-300
+          px-4
+          py-2.5
           backdrop-blur-xl
         "
       >
 
-        <Shield size={18} />
+        <Shield
+          size={18}
+          className="text-cyan-300"
+        />
 
         <div>
 
           <p
             className="
-              text-xs
+              text-[10px]
               uppercase
               tracking-[0.25em]
+              text-cyan-300
             "
           >
             Protected
@@ -151,6 +157,7 @@ export default function ChatHeader({
             className="
               text-sm
               font-medium
+              text-white
             "
           >
             End-to-End Encrypted

@@ -42,7 +42,7 @@ export default function CursorRing() {
       h-6
       w-6
       rounded-full
-      border
+      border-[1.5px]
       border-cyan-300/60
       bg-transparent
       "

@@ -21,7 +21,7 @@ export default function Feedback() {
 
     try {
       const response = await fetch(
-         "http://127.0.0.1:8080/api/feedback",
+        "http://127.0.0.1:8080/api/feedback",
         {
           method: "POST",
           headers: {
@@ -43,7 +43,7 @@ export default function Feedback() {
       setTimeout(() => {
         setSuccess(false);
       }, 3500);
-    } catch (error) {
+    } catch {
       alert(
         "Unable to send feedback. Please try again."
       );
@@ -58,18 +58,21 @@ export default function Feedback() {
       className="
         relative
         overflow-hidden
-        px-5
-        py-24
-        sm:px-8
-        lg:px-12
+        px-6
+        py-44
+        sm:px-10
+        lg:px-16
+        xl:px-20
       "
     >
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto w-full max-w-6xl">
+
+        {/* ================= HEADER ================= */}
 
         <motion.div
           initial={{
             opacity: 0,
-            y: 50,
+            y: 60,
           }}
           whileInView={{
             opacity: 1,
@@ -81,16 +84,17 @@ export default function Feedback() {
           transition={{
             duration: 0.8,
           }}
-          className="text-center"
+          className="flex flex-col items-center text-center"
         >
           <span
             className="
               inline-flex
+              items-center
               rounded-full
               border
               border-cyan-400/30
               bg-cyan-400/10
-              px-5
+              px-6
               py-2
               text-sm
               font-medium
@@ -102,16 +106,29 @@ export default function Feedback() {
 
           <h2
             className="
-              mt-8
+              mt-12
+              max-w-4xl
+              text-center
               text-4xl
               font-black
+              leading-tight
               text-white
               sm:text-5xl
               lg:text-6xl
             "
           >
             Help Us Build a Better
-            <span className="bg-gradient-to-r from-cyan-300 via-white to-violet-300 bg-clip-text text-transparent">
+
+            <span
+              className="
+                bg-gradient-to-r
+                from-cyan-300
+                via-white
+                to-violet-300
+                bg-clip-text
+                text-transparent
+              "
+            >
               {" "}
               SĀNVYA
             </span>
@@ -120,24 +137,29 @@ export default function Feedback() {
           <p
             className="
               mx-auto
-              mt-6
+              mt-10
               max-w-3xl
+              text-center
               text-lg
-              leading-8
+              leading-9
               text-slate-400
             "
           >
             Every suggestion from our
+
             <span className="font-semibold text-cyan-300">
               {" "}
               Infoscions{" "}
             </span>
+
             community helps us improve.
             Your identity is never shared.
-            Only your anonymous message is
-            delivered directly to our team.
+            Only your anonymous message
+            is delivered directly to our team.
           </p>
         </motion.div>
+
+        {/* ================= FORM ================= */}
 
         <motion.form
           initial={{
@@ -157,22 +179,23 @@ export default function Feedback() {
           }}
           onSubmit={handleSubmit}
           className="
-            mt-16
-            rounded-[2rem]
+            mt-20
+            rounded-[40px]
             border
             border-white/10
-            bg-white/5
-            p-8
-            backdrop-blur-2xl
+            bg-white/[0.05]
+            p-10
+            backdrop-blur-3xl
             shadow-[0_0_60px_rgba(0,255,255,.05)]
-            sm:p-12
+            sm:p-14
+            lg:p-16
           "
         >
           <label
             className="
-              mb-4
+              mb-5
               block
-              text-lg
+              text-xl
               font-semibold
               text-white
             "
@@ -190,15 +213,17 @@ export default function Feedback() {
                 )
               )
             }
-            rows={8}
+            rows={9}
             placeholder="Share your suggestions, report bugs, request features, or tell us how SĀNVYA can become the best platform for Infoscions..."
             className="
               w-full
-              rounded-3xl
+              rounded-[28px]
               border
               border-white/10
               bg-black/20
-              p-6
+              p-7
+              text-lg
+              leading-8
               text-white
               outline-none
               transition-all
@@ -211,12 +236,12 @@ export default function Feedback() {
             "
           />
 
-          <div className="mt-4 flex items-center justify-between">
+          <div className="mt-5 flex items-center justify-between">
             <p className="text-sm text-slate-500">
               Completely anonymous • Your email is never required
             </p>
 
-            <p className="text-sm text-cyan-300">
+            <p className="text-sm font-medium text-cyan-300">
               {message.length}/{MAX_LENGTH}
             </p>
           </div>
@@ -231,14 +256,15 @@ export default function Feedback() {
                 y: 0,
               }}
               className="
-                mt-6
-                rounded-2xl
+                mt-8
+                rounded-3xl
                 border
                 border-emerald-400/30
                 bg-emerald-400/10
-                p-5
+                p-6
                 text-center
                 text-emerald-300
+                backdrop-blur-xl
               "
             >
               🎉 Thank you! Your anonymous feedback has been sent
@@ -248,37 +274,69 @@ export default function Feedback() {
 
           <div
             className="
-              mt-10
+              mt-12
               flex
               flex-col
-              gap-4
-              sm:flex-row
-              sm:items-center
-              sm:justify-between
+              gap-10
+              lg:flex-row
+              lg:items-center
+              lg:justify-between
             "
           >
-            <div className="text-sm leading-7 text-slate-400">
-              <p>💡 Suggest new features</p>
-              <p>🐞 Report bugs or UI issues</p>
-              <p>❤️ Help improve the Infoscions experience</p>
+            <div
+              className="
+                grid
+                gap-4
+                text-slate-300
+              "
+            >
+              {[
+                "💡 Suggest new features",
+                "🐞 Report bugs or UI issues",
+                "❤️ Help improve the Infoscions experience",
+              ].map((item) => (
+                <div
+                  key={item}
+                  className="
+                    flex
+                    items-center
+                    gap-3
+                    rounded-2xl
+                    border
+                    border-white/5
+                    bg-white/[0.03]
+                    px-5
+                    py-4
+                  "
+                >
+                  <span className="text-base font-medium">
+                    {item}
+                  </span>
+                </div>
+              ))}
             </div>
 
             <button
               type="submit"
               disabled={loading || !message.trim()}
               className="
+                flex
+                h-16
+                min-w-[280px]
+                items-center
+                justify-center
                 rounded-full
                 bg-gradient-to-r
                 from-cyan-400
                 to-violet-500
                 px-10
-                py-4
+                text-lg
                 font-semibold
                 text-white
                 transition-all
                 duration-300
                 hover:scale-105
-                hover:shadow-[0_0_30px_rgba(34,211,238,.35)]
+                hover:shadow-[0_0_35px_rgba(34,211,238,.35)]
                 disabled:cursor-not-allowed
                 disabled:opacity-60
               "
@@ -313,10 +371,12 @@ export default function Feedback() {
           </div>
         </motion.form>
 
+        {/* ================= FOOTER CARD ================= */}
+
         <motion.div
           initial={{
             opacity: 0,
-            y: 40,
+            y: 50,
           }}
           whileInView={{
             opacity: 1,
@@ -331,33 +391,51 @@ export default function Feedback() {
           }}
           className="
             mx-auto
-            mt-16
-            max-w-4xl
-            rounded-[2rem]
+            mt-24
+            max-w-5xl
+            rounded-[40px]
             border
             border-cyan-400/20
             bg-gradient-to-r
             from-cyan-500/10
-            via-white/5
+            via-white/[0.05]
             to-violet-500/10
-            p-8
+            p-10
             text-center
-            backdrop-blur-2xl
-            sm:p-10
+            backdrop-blur-3xl
+            sm:p-14
           "
         >
-          <h3 className="text-2xl font-bold text-white">
+          <h3
+            className="
+              text-3xl
+              font-bold
+              text-white
+            "
+          >
             Every Suggestion Matters 💙
           </h3>
 
-          <p className="mt-5 leading-8 text-slate-300">
-            SĀNVYA is being built for every Infoscion. Whether it's a
-            feature request, UI improvement, bug report or a completely
-            new idea, your anonymous feedback helps shape the future of
-            the platform.
+          <p
+            className="
+              mx-auto
+              mt-6
+              max-w-3xl
+              text-lg
+              leading-9
+              text-slate-300
+            "
+          >
+            SĀNVYA is being built for every Infoscion.
+            Whether it's a feature request,
+            UI improvement,
+            bug report,
+            or a completely new idea,
+            your anonymous feedback helps shape
+            the future of the platform.
           </p>
         </motion.div>
-      </div>
+              </div>
     </section>
   );
 }

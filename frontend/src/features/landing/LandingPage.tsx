@@ -40,13 +40,14 @@ function LandingContent() {
       <BackgroundOverlay />
       <MouseGlow />
 
+      {/* Shared Cursor */}
+      <Cursor />
+
       {isLanding ? (
         <>
           <IntroTimeline />
 
           <EngineeringWords />
-
-          <Cursor />
 
           <Navbar />
 

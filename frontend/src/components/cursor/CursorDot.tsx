@@ -37,8 +37,8 @@ export default function CursorDot() {
       left-0
       top-0
       z-[9999]
-      h-2
-      w-2
+      h-[3px]
+      w-[3px]
       rounded-full
       bg-cyan-300
       shadow-[0_0_20px_#22d3ee]

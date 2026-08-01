@@ -71,14 +71,11 @@ export function ChatProvider({
     roomId,
     addMessage: (message) => {
 
-      if (
-        message.type ===
-        "STRANGER_LEFT"
-      ) {
+      if (message.type === "STRANGER_LEFT") {
 
-        setStatus(
-          "STRANGER_LEFT"
-        );
+        setStatus("STRANGER_LEFT");
+
+        addMessage(message);
 
         return;
       }

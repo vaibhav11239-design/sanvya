@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
+import Cursor from "@/components/cursor/Cursor";
 const geist = Geist({
   variable: "--font-geist",
   subsets: ["latin"],
@@ -28,6 +28,7 @@ export default function RootLayout({
       <body
         className={`${geist.variable} ${geistMono.variable} antialiased`}
       >
+        <Cursor />
         {children}
       </body>
     </html>

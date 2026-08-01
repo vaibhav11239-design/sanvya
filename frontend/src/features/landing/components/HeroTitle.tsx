@@ -4,20 +4,23 @@ const letters = ["S", "Ā", "N", "V", "Y", "A"];
 
 export default function HeroTitle() {
   return (
-    <div className="overflow-hidden">
+    <div className="overflow-hidden text-center">
+      {/* Logo */}
+
       <div className="flex justify-center">
         <h1
           className="
             flex
             flex-wrap
             justify-center
-            text-6xl
+            leading-none
             font-black
-            tracking-[0.08em]
-            sm:text-7xl
-            md:text-8xl
-            lg:text-[8rem]
-            xl:text-[9rem]
+            tracking-[0.10em]
+            text-7xl
+            sm:text-8xl
+            md:text-[7rem]
+            lg:text-[8.5rem]
+            xl:text-[10rem]
           "
         >
           {letters.map((letter, index) => (
@@ -25,15 +28,19 @@ export default function HeroTitle() {
               key={`${letter}-${index}`}
               className="
                 hero-letter
+                relative
                 inline-block
                 bg-gradient-to-b
                 from-white
-                via-cyan-200
+                via-cyan-100
                 to-cyan-400
                 bg-clip-text
                 text-transparent
                 opacity-0
-                drop-shadow-[0_0_35px_rgba(34,211,238,.45)]
+                drop-shadow-[0_0_40px_rgba(34,211,238,.55)]
+                transition-all
+                duration-500
+                hover:scale-110
                 will-change-transform
               "
             >
@@ -43,13 +50,30 @@ export default function HeroTitle() {
         </h1>
       </div>
 
-      <div className="mt-8 space-y-2 text-center">
+      {/* Decorative Glow */}
+
+      <div
+        className="
+          mx-auto
+          mt-5
+          h-px
+          w-40
+          bg-gradient-to-r
+          from-transparent
+          via-cyan-300/60
+          to-transparent
+        "
+      />
+
+      {/* Subtitle */}
+
+      <div className="mt-8 space-y-4">
         <p
           className="
             text-sm
             font-semibold
             uppercase
-            tracking-[0.45em]
+            tracking-[0.55em]
             text-cyan-300/90
             sm:text-base
           "
@@ -59,13 +83,16 @@ export default function HeroTitle() {
 
         <p
           className="
+            mx-auto
+            max-w-xl
             text-lg
-            font-medium
+            leading-8
             text-slate-400
             sm:text-xl
           "
         >
-          of Infoscions
+          Connecting future Infoscions before they step into
+          the Infosys campus.
         </p>
       </div>
     </div>

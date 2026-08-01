@@ -97,10 +97,11 @@ export default function UserDetailsCard() {
               px-5
               py-4
               text-white
+              caret-cyan-300
               outline-none
               transition
               focus:border-cyan-400
-            "
+              "
           />
         </div>
 
@@ -192,10 +193,11 @@ export default function UserDetailsCard() {
               px-5
               py-4
               text-white
+              caret-cyan-300
               outline-none
               transition
               focus:border-cyan-400
-            "
+              "
           />
         </div>
 

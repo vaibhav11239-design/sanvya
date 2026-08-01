@@ -22,58 +22,87 @@ export default function HeroBadge() {
     <motion.div
       initial={{
         opacity: 0,
-        y: -25,
+        y: -20,
       }}
       animate={{
         opacity: 1,
         y: 0,
       }}
       transition={{
-        duration: 0.7,
-        delay: 0.5,
+        duration: 0.8,
+        delay: 0.35,
       }}
       className="
         flex
         flex-wrap
         items-center
         justify-center
-        gap-3
+        gap-4
       "
     >
       {badges.map((badge) => (
-        <div
+        <motion.div
           key={badge.label}
+          whileHover={{
+            y: -5,
+            scale: 1.03,
+          }}
+          transition={{
+            duration: 0.25,
+          }}
           className="
+            group
+            relative
+            overflow-hidden
             rounded-full
             border
-            border-cyan-400/20
-            bg-white/[0.04]
-            px-5
-            py-2.5
-            backdrop-blur-2xl
+            border-white/10
+            bg-white/[0.05]
+            px-6
+            py-3
+            backdrop-blur-3xl
             transition-all
             duration-300
-            hover:-translate-y-1
             hover:border-cyan-300/40
-            hover:bg-cyan-400/10
-            hover:shadow-[0_0_25px_rgba(34,211,238,0.18)]
+            hover:shadow-[0_0_35px_rgba(34,211,238,.18)]
           "
         >
+          {/* Glow */}
+
+          <div
+            className="
+              absolute
+              inset-0
+              bg-gradient-to-r
+              from-cyan-400/0
+              via-cyan-400/[0.08]
+              to-violet-400/0
+              opacity-0
+              transition-opacity
+              duration-300
+              group-hover:opacity-100
+            "
+          />
+
           <span
             className="
+              relative
               flex
               items-center
-              gap-2
-              text-sm
+              gap-3
+              text-[15px]
               font-medium
-              text-cyan-200
-              sm:text-[15px]
+              tracking-wide
+              text-cyan-100
             "
           >
-            <span className="text-base">{badge.icon}</span>
+            <span className="text-xl">
+              {badge.icon}
+            </span>
+
             {badge.label}
           </span>
-        </div>
+        </motion.div>
       ))}
     </motion.div>
   );

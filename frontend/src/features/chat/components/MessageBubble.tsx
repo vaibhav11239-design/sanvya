@@ -16,28 +16,35 @@ export default function MessageBubble({
   message,
   isMe,
 }: MessageBubbleProps) {
+
   return (
+
     <div
       className={`flex ${
         isMe
           ? "justify-end"
           : "justify-start"
-      } animate-[fadeIn_.25s_ease]`}
+      }`}
     >
+
       <div
         className="
           flex
-          max-w-[72%]
+          max-w-[78%]
+          md:max-w-[68%]
+          lg:max-w-[60%]
+          xl:max-w-[52%]
           flex-col
         "
       >
+
         {/* Sender */}
 
         <span
-          className={`mb-2 text-xs font-medium tracking-wide ${
+          className={`mb-1 px-2 text-[11px] font-medium ${
             isMe
               ? "text-right text-cyan-300"
-              : "text-slate-400"
+              : "text-slate-500"
           }`}
         >
           {isMe ? "You" : "Anonymous"}
@@ -46,39 +53,30 @@ export default function MessageBubble({
         {/* Bubble */}
 
         <div
-          className={`
-            relative
-            overflow-hidden
-            rounded-3xl
-            px-6
-            py-4
-            shadow-xl
-            transition-all
-            duration-300
-            hover:scale-[1.015]
-
-            ${
-              isMe
-                ? `
-                  rounded-br-lg
-                  bg-gradient-to-br
-                  from-cyan-400
-                  via-sky-400
-                  to-blue-500
-                  text-black
-                  shadow-[0_12px_35px_rgba(34,211,238,.35)]
-                `
-                : `
-                  rounded-bl-lg
-                  border
-                  border-white/10
-                  bg-white/[0.05]
-                  text-white
-                  backdrop-blur-xl
-                `
-            }
-          `}
+          className={`relative overflow-hidden transition-all duration-200 ${
+            isMe
+              ? `
+                rounded-[24px]
+                rounded-br-md
+                bg-gradient-to-br
+                from-cyan-500
+                via-sky-500
+                to-blue-600
+                text-white
+                shadow-[0_10px_24px_rgba(34,211,238,.22)]
+              `
+              : `
+                rounded-[24px]
+                rounded-bl-md
+                border
+                border-white/10
+                bg-[#161E2A]
+                text-slate-100
+                shadow-[0_8px_18px_rgba(0,0,0,.20)]
+              `
+          }`}
         >
+
           {/* Shine */}
 
           <div
@@ -86,41 +84,60 @@ export default function MessageBubble({
               pointer-events-none
               absolute
               inset-0
-              opacity-20
-
               ${
                 isMe
-                  ? "bg-gradient-to-br from-white/40 via-transparent to-transparent"
-                  : "bg-gradient-to-br from-white/10 via-transparent to-transparent"
+                  ? "bg-gradient-to-br from-white/15 via-transparent to-transparent"
+                  : "bg-gradient-to-br from-white/5 via-transparent to-transparent"
               }
             `}
           />
 
-          <div className="relative z-10">
+          <div
+            className="
+              relative
+              z-10
+              px-5
+              pt-4
+              pb-3
+            "
+          >
+
+            {/* Message */}
 
             <p
               className="
                 whitespace-pre-wrap
                 break-words
+                text-[15px]
                 leading-7
+                font-normal
+                tracking-[0.01em]
               "
+              style={{
+                overflowWrap: "anywhere",
+              }}
             >
               {message.content}
             </p>
+                        {/* Footer */}
 
             <div
               className="
-                mt-4
+                mt-3
                 flex
                 justify-end
               "
             >
+
               <span
-                className="
+                className={`
                   text-[11px]
-                  font-medium
-                  opacity-60
-                "
+                  ${
+                    isMe
+                      ? "text-cyan-100/80"
+                      : "text-slate-400"
+                  }
+                `}
               >
                 {new Date(
                   message.timestamp
@@ -129,6 +146,7 @@ export default function MessageBubble({
                   minute: "2-digit",
                 })}
               </span>
+
             </div>
 
           </div>
@@ -136,7 +154,7 @@ export default function MessageBubble({
         </div>
 
       </div>
+          </div>
 
-    </div>
   );
 }

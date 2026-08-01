@@ -21,11 +21,11 @@ export default function MessageInput({
         border-t
         border-white/10
         bg-white/[0.03]
-        p-6
+        p-5
         backdrop-blur-3xl
       "
     >
-      <div className="flex items-end gap-4">
+      <div className="flex items-end gap-3">
 
         {/* Input */}
 
@@ -33,13 +33,13 @@ export default function MessageInput({
           className="
             group
             flex-1
-            rounded-3xl
+            rounded-2xl
             border
             border-white/10
-            bg-white/[0.05]
+            bg-[#121826]
             transition-all
             duration-300
-            focus-within:border-cyan-400/50
+            focus-within:border-cyan-400
             focus-within:shadow-[0_0_25px_rgba(34,211,238,.18)]
           "
         >
@@ -66,17 +66,19 @@ export default function MessageInput({
                 : "Type your message..."
             }
             className="
-              min-h-[58px]
+              min-h-[54px]
               max-h-40
               w-full
               resize-none
-              rounded-3xl
+              rounded-2xl
               bg-transparent
-              px-6
-              py-4
+              px-5
+              py-[15px]
+              text-[15px]
+              leading-6
               text-white
               outline-none
-              placeholder:text-slate-500
+              placeholder:text-slate-600
               disabled:cursor-not-allowed
               disabled:opacity-50
             "
@@ -92,20 +94,20 @@ export default function MessageInput({
           className="
             group
             flex
-            h-[58px]
-            w-[58px]
+            h-[54px]
+            w-[54px]
             items-center
             justify-center
-            rounded-2xl
+            rounded-xl
             bg-gradient-to-br
-            from-cyan-400
-            via-sky-400
-            to-blue-500
+            from-cyan-500
+            via-sky-500
+            to-blue-600
             text-black
             shadow-[0_10px_30px_rgba(34,211,238,.35)]
             transition-all
             duration-300
-            hover:scale-110
+            hover:scale-105
             active:scale-95
             disabled:cursor-not-allowed
             disabled:opacity-40
@@ -131,7 +133,7 @@ export default function MessageInput({
 
       <div
         className="
-          mt-4
+          mt-3
           flex
           items-center
           justify-between
@@ -142,7 +144,11 @@ export default function MessageInput({
       >
 
         <span>
-          Press <span className="text-cyan-300">Enter</span> to send
+          Press{" "}
+          <span className="font-medium text-cyan-300">
+            Enter
+          </span>{" "}
+          to send
         </span>
 
         <span className="flex items-center gap-2">

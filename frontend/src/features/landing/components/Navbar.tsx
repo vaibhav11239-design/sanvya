@@ -35,71 +35,151 @@ export default function Navbar() {
       <motion.header
         initial={{ opacity: 0, y: -40 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4 md:px-6 md:pt-6"
+        transition={{
+          duration: 0.8,
+          ease: "easeOut",
+        }}
+        className="
+          fixed
+          inset-x-0
+          top-0
+          z-50
+          flex
+          justify-center
+          px-4
+          pt-5
+          lg:px-8
+        "
       >
         <nav
           className="
+            relative
             flex
+            h-[78px]
             w-full
-            max-w-7xl
+            max-w-[1380px]
             items-center
             justify-between
-            rounded-2xl
+            rounded-full
             border
             border-white/10
-            bg-black/20
-            px-5
-            py-4
-            backdrop-blur-2xl
-            shadow-[0_10px_50px_rgba(0,0,0,.35)]
-            md:rounded-full
-            md:px-8
+            bg-white/[0.05]
+            px-6
+            lg:px-10
+            backdrop-blur-3xl
+            shadow-[0_20px_80px_rgba(0,0,0,.35)]
+            before:absolute
+            before:inset-0
+            before:rounded-full
+            before:bg-gradient-to-r
+            before:from-cyan-400/[0.05]
+            before:via-transparent
+            before:to-violet-400/[0.05]
+            before:pointer-events-none
           "
         >
           {/* Logo */}
 
           <button
             onClick={() => scrollToSection("hero")}
-            className="text-left"
+            className="
+              relative
+              z-10
+              flex
+              flex-col
+              items-start
+              transition-transform
+              duration-300
+              hover:scale-[1.03]
+            "
           >
-            <h1 className="bg-gradient-to-r from-cyan-300 via-white to-violet-300 bg-clip-text text-2xl font-black tracking-[0.18em] text-transparent">
+            <h1
+              className="
+                bg-gradient-to-r
+                from-cyan-300
+                via-white
+                to-violet-300
+                bg-clip-text
+                text-3xl
+                font-black
+                tracking-[0.22em]
+                text-transparent
+                drop-shadow-[0_0_25px_rgba(34,211,238,.30)]
+              "
+            >
               SĀNVYA
             </h1>
 
-            <p className="mt-1 text-xs tracking-[0.28em] text-cyan-300/80">
-              WELCOME INFOSCIONS
-            </p>
+            <span
+              className="
+                mt-1
+                text-[10px]
+                font-medium
+                uppercase
+                tracking-[0.42em]
+                text-cyan-300/75
+              "
+            >
+              Built for Infoscions
+            </span>
           </button>
 
           {/* Desktop Navigation */}
 
-          <div className="hidden items-center gap-10 lg:flex">
+          <div
+            className="
+              absolute
+              left-1/2
+              hidden
+              -translate-x-1/2
+              items-center
+              gap-10
+              lg:flex
+            "
+          >
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
                 className="
-                  text-sm
+                  relative
+                  text-[15px]
                   font-medium
+                  tracking-wide
                   text-slate-300
                   transition-all
                   duration-300
-                  hover:-translate-y-0.5
                   hover:text-cyan-300
+                  after:absolute
+                  after:left-0
+                  after:-bottom-2
+                  after:h-[2px]
+                  after:w-0
+                  after:rounded-full
+                  after:bg-cyan-300
+                  after:transition-all
+                  after:duration-300
+                  hover:after:w-full
                 "
               >
                 {item.label}
               </button>
             ))}
           </div>
+                    {/* Desktop CTA */}
 
-          {/* Desktop CTA */}
-
-          <div className="hidden lg:block">
+          <div className="relative z-10 hidden lg:block">
             <Button
-              className="px-6 py-3"
               onClick={() => navigate("details")}
+              className="
+                min-w-[210px]
+                px-9
+                py-4
+                text-[15px]
+                font-semibold
+                tracking-wide
+                shadow-[0_0_40px_rgba(34,211,238,.35)]
+              "
             >
               Find Batchmates
             </Button>
@@ -110,18 +190,22 @@ export default function Navbar() {
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="
+              relative
+              z-10
               flex
-              h-11
-              w-11
+              h-12
+              w-12
               items-center
               justify-center
-              rounded-xl
+              rounded-2xl
               border
               border-white/10
               bg-white/5
               text-white
-              transition
-              hover:border-cyan-300
+              transition-all
+              duration-300
+              hover:border-cyan-300/40
+              hover:bg-cyan-400/10
               lg:hidden
             "
           >
@@ -153,40 +237,54 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
 
-      {mobileOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: -15 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0 }}
+      <motion.div
+        initial={false}
+        animate={{
+          opacity: mobileOpen ? 1 : 0,
+          y: mobileOpen ? 0 : -20,
+          pointerEvents: mobileOpen ? "auto" : "none",
+        }}
+        transition={{
+          duration: 0.25,
+        }}
+        className="
+          fixed
+          left-4
+          right-4
+          top-24
+          z-40
+          lg:hidden
+        "
+      >
+        <div
           className="
-            fixed
-            left-4
-            right-4
-            top-24
-            z-40
             rounded-3xl
             border
             border-white/10
             bg-[#09090B]/95
             p-6
-            backdrop-blur-2xl
-            lg:hidden
+            backdrop-blur-3xl
+            shadow-[0_20px_60px_rgba(0,0,0,.45)]
           "
         >
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-3">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
                 className="
-                  rounded-xl
+                  rounded-2xl
                   border
                   border-white/5
-                  bg-white/5
+                  bg-white/[0.04]
+                  px-5
                   py-4
                   text-left
+                  text-[15px]
+                  font-medium
                   text-white
-                  transition
+                  transition-all
+                  duration-300
                   hover:border-cyan-400/40
                   hover:bg-cyan-400/10
                   hover:text-cyan-300
@@ -197,17 +295,23 @@ export default function Navbar() {
             ))}
 
             <Button
-              className="mt-2 w-full"
+              className="
+                mt-4
+                w-full
+                py-4
+                text-[15px]
+                font-semibold
+              "
               onClick={() => {
                 setMobileOpen(false);
                 navigate("details");
               }}
             >
-              Find Nearby Infoscions
+              Find Batchmates
             </Button>
           </div>
-        </motion.div>
-      )}
+        </div>
+      </motion.div>
     </>
   );
 }
