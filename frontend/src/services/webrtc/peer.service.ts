@@ -71,23 +71,11 @@ class PeerService {
      */
 
     this.peerConnection.ontrack = (event) => {
+  console.log("🎧 ONTRACK FIRED");
+  console.log(event.streams);
+  console.log(event.track.kind);
 
-  console.log("🎧 Remote Stream Received");
-
-  console.log("Tracks:", event.streams[0].getTracks());
-
-  console.log("Video Tracks:",
-    event.streams[0].getVideoTracks().length
-  );
-
-  console.log("Audio Tracks:",
-    event.streams[0].getAudioTracks().length
-  );
-
-  this.onRemoteStreamCallback?.(
-    event.streams[0]
-  );
-
+  this.onRemoteStreamCallback?.(event.streams[0]);
 };
 
     /*
