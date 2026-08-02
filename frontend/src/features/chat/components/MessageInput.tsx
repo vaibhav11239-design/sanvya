@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { Send } from "lucide-react";
 
 interface MessageInputProps {
@@ -15,17 +16,45 @@ export default function MessageInput({
   onChange,
   onSend,
 }: MessageInputProps) {
+
+  const textareaRef =
+    useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+
+    if (!textareaRef.current) {
+      return;
+    }
+
+    textareaRef.current.style.height =
+      "0px";
+
+    textareaRef.current.style.height =
+      `${textareaRef.current.scrollHeight}px`;
+
+  }, [value]);
+
   return (
+
     <div
       className="
         border-t
         border-white/10
         bg-white/[0.03]
-        p-5
+        p-3
+        md:p-5
         backdrop-blur-3xl
       "
     >
-      <div className="flex items-end gap-3">
+
+      <div
+        className="
+          flex
+          items-end
+          gap-2
+          md:gap-3
+        "
+      >
 
         {/* Input */}
 
@@ -45,20 +74,27 @@ export default function MessageInput({
         >
 
           <textarea
+            ref={textareaRef}
             rows={1}
+            autoFocus
             value={value}
             disabled={disabled}
             onChange={(e) =>
               onChange(e.target.value)
             }
             onKeyDown={(e) => {
+
               if (
                 e.key === "Enter" &&
                 !e.shiftKey
               ) {
+
                 e.preventDefault();
+
                 onSend();
+
               }
+
             }}
             placeholder={
               disabled
@@ -66,15 +102,20 @@ export default function MessageInput({
                 : "Type your message..."
             }
             className="
-              min-h-[54px]
+              min-h-[48px]
+              md:min-h-[54px]
               max-h-40
               w-full
               resize-none
+              overflow-y-auto
               rounded-2xl
               bg-transparent
-              px-5
-              py-[15px]
-              text-[15px]
+              px-4
+              py-3
+              md:px-5
+              md:py-[15px]
+              text-[14px]
+              md:text-[15px]
               leading-6
               text-white
               outline-none
@@ -87,15 +128,21 @@ export default function MessageInput({
         </div>
 
         {/* Send Button */}
+                {/* Send Button */}
 
         <button
-          disabled={disabled}
+          disabled={
+            disabled ||
+            !value.trim()
+          }
           onClick={onSend}
           className="
             group
             flex
-            h-[54px]
-            w-[54px]
+            h-[48px]
+            w-[48px]
+            md:h-[54px]
+            md:w-[54px]
             items-center
             justify-center
             rounded-xl
@@ -116,7 +163,7 @@ export default function MessageInput({
         >
 
           <Send
-            size={20}
+            size={18}
             className="
               transition-transform
               duration-300
@@ -133,8 +180,9 @@ export default function MessageInput({
 
       <div
         className="
+          hidden
+          md:flex
           mt-3
-          flex
           items-center
           justify-between
           px-2
@@ -144,14 +192,29 @@ export default function MessageInput({
       >
 
         <span>
+
           Press{" "}
-          <span className="font-medium text-cyan-300">
+
+          <span
+            className="
+              font-medium
+              text-cyan-300
+            "
+          >
             Enter
           </span>{" "}
+
           to send
+
         </span>
 
-        <span className="flex items-center gap-2">
+        <span
+          className="
+            flex
+            items-center
+            gap-2
+          "
+        >
 
           <span
             className="
@@ -170,5 +233,7 @@ export default function MessageInput({
       </div>
 
     </div>
+
   );
+
 }

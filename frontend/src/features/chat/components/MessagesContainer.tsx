@@ -38,8 +38,10 @@ export default function MessagesContainer({
         relative
         flex-1
         overflow-y-auto
-        px-10
-        py-8
+        px-3
+        py-4
+        md:px-10
+        md:py-8
         scroll-smooth
       "
     >
@@ -92,13 +94,14 @@ export default function MessagesContainer({
 
           <div
             className="
-              w-full
+              w-[92%]
               max-w-xl
               rounded-3xl
               border
               border-white/10
               bg-[#0B1120]
-              p-10
+              p-6
+              md:p-10
               text-center
               shadow-2xl
             "
@@ -127,7 +130,9 @@ export default function MessagesContainer({
             <h2
               className="
                 mt-7
-                text-4xl
+                text-xl
+                md:text-2xl
+                md:text-4xl
                 font-bold
                 text-white
               "
@@ -227,15 +232,16 @@ export default function MessagesContainer({
 
       <div
         className="
-          relative
-          z-10
-          mx-auto
-          flex
-          w-full
-          max-w-4xl
-          flex-col
-          gap-4
-        "
+            relative
+            z-10
+            mx-auto
+            flex
+            w-full
+            max-w-4xl
+            flex-col
+            gap-3
+            md:gap-4
+          "
       >
 
         {visibleMessages.map((message) => {

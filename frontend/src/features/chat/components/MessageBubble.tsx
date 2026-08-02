@@ -30,7 +30,8 @@ export default function MessageBubble({
       <div
         className="
           flex
-          max-w-[78%]
+          max-w-[88%]
+          sm:max-w-[82%]
           md:max-w-[68%]
           lg:max-w-[60%]
           xl:max-w-[52%]
@@ -41,7 +42,7 @@ export default function MessageBubble({
         {/* Sender */}
 
         <span
-          className={`mb-1 px-2 text-[11px] font-medium ${
+          className={`mb-1 px-2 text-[10px] md:text-[11px] font-medium ${
             isMe
               ? "text-right text-cyan-300"
               : "text-slate-500"
@@ -56,7 +57,8 @@ export default function MessageBubble({
           className={`relative overflow-hidden transition-all duration-200 ${
             isMe
               ? `
-                rounded-[24px]
+                rounded-[20px]
+                md:rounded-[24px]
                 rounded-br-md
                 bg-gradient-to-br
                 from-cyan-500
@@ -96,9 +98,11 @@ export default function MessageBubble({
             className="
               relative
               z-10
-              px-5
-              pt-4
-              pb-3
+              px-4
+              py-3
+              md:px-5
+              md:pt-4
+              md:pb-3
             "
           >
 
@@ -108,8 +112,10 @@ export default function MessageBubble({
               className="
                 whitespace-pre-wrap
                 break-words
-                text-[15px]
-                leading-7
+                text-[14px]
+                md:text-[15px]
+                leading-6
+                md:leading-7
                 font-normal
                 tracking-[0.01em]
               "
@@ -131,7 +137,8 @@ export default function MessageBubble({
 
               <span
                 className={`
-                  text-[11px]
+                  text-[10px]
+                  md:text-[11px]
                   ${
                     isMe
                       ? "text-cyan-100/80"
