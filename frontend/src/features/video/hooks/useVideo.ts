@@ -6,6 +6,7 @@ import {
   useRef,
 } from "react";
 
+import { peerService } from "@/services/webrtc/peer.service";
 import { useVideoContext } from "../VideoProvider";
 import { usePeerConnection } from "./usePeerConnection";
 
@@ -344,6 +345,8 @@ receiveCallEnd,
       sendCallEnd();
 
       closeConnection();
+
+      peerService.reset();
 
       mediaService.stopAll();
 
