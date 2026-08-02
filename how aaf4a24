@@ -1,0 +1,20 @@
+[33m7ebcc9f[m[33m ([m[1;36mHEAD -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m video issue resolved 6
+[33maaf4a24[m video issue resolved 5
+[33m165e5ee[m video issue resolved 4
+[33m0a2dded[m video issue resolved 3
+[33m18874b5[m video issue resolved 2
+[33md11c832[m video issue resolved
+[33maa64782[m Fix browser back navigation using History API
+[33m0db6439[m Disable mail health check
+[33m27f08f6[m Prepare backend for Render deployment
+[33m9a051bd[m Downgrade Spring Boot to 3.5.5
+[33m4e23ea5[m Prepare backend for deployment
+[33m043ec4c[m Sanvya MVP deployment
+[33mec08134[m Refine landing page UI and improve layout
+[33me72c237[m Refine landing page components and hero layout
+[33ma539e12[m Redesign landing page and add anonymous feedback system
+[33m1331faa[m Complete landing page redesign with feedback section
+[33m310c280[m Refactor chat UI into modular components
+[33m0e4dd5f[m Complete backend and frontend implementation
+[33m8e45095[m feat: complete landing page foundation
+[33m6652b45[m Initial commit

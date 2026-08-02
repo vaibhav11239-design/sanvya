@@ -226,10 +226,13 @@ class StompManager {
       destination
     );
 
-    entry.subscription =
-        this.client.subscribe(
-          destination,
-          (message) => {
+    if (entry.subscription) {
+  entry.subscription.unsubscribe();
+}
+
+entry.subscription = this.client.subscribe(
+  destination,
+  (message) => {
 
             console.log("📩 RAW MESSAGE received");
             console.log("Destination:", destination);

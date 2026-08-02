@@ -210,25 +210,34 @@ receiveCallEnd,
    */
 
   useEffect(() => {
-  return () => {
+
+  const handleBeforeUnload = () => {
+
     sendCallEnd();
 
     closeConnection();
 
     mediaService.stopAll();
 
-    setLocalStream(null);
-
-    setStatus("idle");
-
-    setRoomId(null);
   };
+
+  window.addEventListener(
+    "beforeunload",
+    handleBeforeUnload
+  );
+
+  return () => {
+
+    window.removeEventListener(
+      "beforeunload",
+      handleBeforeUnload
+    );
+
+  };
+
 }, [
   sendCallEnd,
   closeConnection,
-  setLocalStream,
-  setStatus,
-  setRoomId,
 ]);
     /*
    * ----------------------------------------
@@ -273,6 +282,8 @@ receiveCallEnd,
         await requestCameraAndMicrophone();
 
         await createConnection();
+
+        registerListeners();
 
         await createOffer();
 
@@ -323,7 +334,6 @@ receiveCallEnd,
       closeConnection();
 
       mediaService.stopAll();
-      signalingService.unsubscribe(roomId!);
 
       setLocalStream(null);
 
@@ -401,14 +411,11 @@ receiveCallEnd,
     });
 
   }, [
-
-    roomId,
-
-    cameraEnabled,
-
-    setCameraEnabled,
-
-  ]);
+  roomId,
+  cameraEnabled,
+  setCameraEnabled,
+  user,
+]);
 
   /*
    * ----------------------------------------

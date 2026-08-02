@@ -125,12 +125,11 @@ return connection;
                 }
               );
             }, [
-          roomId,
-          user,
-          peerConnection,
-          setRemoteStream,
-          setStatus,
-        ]);
+  roomId,
+  user,
+  setRemoteStream,
+  setStatus,
+]);
 
   /*
    * ---------------------------------------
@@ -209,20 +208,33 @@ return connection;
 
   const receiveAnswer = useCallback(
   async (message: WebRTCAnswer) => {
+
     if (message.senderId === user?.userId) {
       return;
     }
 
     const pc = peerService.getConnection();
 
-    if (
-      !pc ||
-      pc.signalingState !== "have-local-offer"
-    ) {
-      return;
-    }
+if (!pc) {
+  return;
+}
 
-    await peerService.setRemoteAnswer(message.answer);
+if (
+  pc.signalingState !== "have-local-offer"
+) {
+  console.log(
+    "Ignoring answer. Current state:",
+    pc.signalingState
+  );
+  return;
+}
+
+await peerService.setRemoteAnswer(
+  message.answer
+);
+
+console.log("✅ Answer Applied");
+
   },
   [user]
 );

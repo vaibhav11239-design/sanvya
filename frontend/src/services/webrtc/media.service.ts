@@ -148,19 +148,23 @@ class MediaService {
 
   stopAll() {
 
-    if (!this.localStream) {
-      return;
+  if (!this.localStream) {
+    return;
+  }
+
+  this.localStream.getTracks().forEach((track) => {
+
+    if (track.readyState !== "ended") {
+      track.stop();
     }
 
-    this.localStream
-      .getTracks()
-      .forEach((track) => track.stop());
+  });
 
-    this.localStream = null;
+  this.localStream = null;
 
-    console.log("🛑 All Media Stopped");
+  console.log("🛑 All Media Stopped");
 
-  }
+}
 
   /*
    * ----------------------------------------

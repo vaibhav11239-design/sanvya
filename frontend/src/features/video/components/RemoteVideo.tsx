@@ -22,7 +22,8 @@ export default function RemoteVideo() {
     remoteCameraEnabled
   ) {
 
-    videoRef.current.srcObject = remoteStream;
+    videoRef.current.srcObject =
+      remoteStream;
 
     console.log("Video element updated");
 
