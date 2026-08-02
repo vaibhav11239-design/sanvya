@@ -6,6 +6,7 @@ import {
   useMemo,
   useState,
   useEffect,
+  useRef,
 } from "react";
 import type { MatchmakingStep } from "./matchmaking.types";
 
@@ -33,24 +34,22 @@ type Context = {
   >;
 };
 
-const MatchmakingContext =
-  createContext<Context>({
-    step: "details",
-    setStep: () => {},
+const MatchmakingContext = createContext<Context>({
+  step: "details",
+  setStep: () => {},
 
-    user: null,
-    setUser: () => {},
+  user: null,
+  setUser: () => {},
 
-    roomId: null,
-    setRoomId: () => {},
-  });
+  roomId: null,
+  setRoomId: () => {},
+});
 
 export function MatchmakingProvider({
   children,
 }: {
   children: React.ReactNode;
 }) {
-
   const [step, setStep] =
     useState<MatchmakingStep>("details");
 
@@ -60,9 +59,41 @@ export function MatchmakingProvider({
   const [roomId, setRoomId] =
     useState<string | null>(null);
 
-    useEffect(() => {
-  console.log("STEP:", step, "ROOM:", roomId);
-}, [step, roomId]);
+  const initialized = useRef(false);
+
+  useEffect(() => {
+    console.log("STEP:", step, "ROOM:", roomId);
+  }, [step, roomId]);
+
+  useEffect(() => {
+    if (!initialized.current) {
+      initialized.current = true;
+      return;
+    }
+
+    window.history.pushState(
+      { step },
+      "",
+      window.location.href
+    );
+  }, [step]);
+
+  useEffect(() => {
+    const handlePopState = (event: PopStateEvent) => {
+      if (event.state?.step) {
+        setStep(event.state.step);
+      }
+    };
+
+    window.addEventListener("popstate", handlePopState);
+
+    return () => {
+      window.removeEventListener(
+        "popstate",
+        handlePopState
+      );
+    };
+  }, []);
 
   const value = useMemo(
     () => ({

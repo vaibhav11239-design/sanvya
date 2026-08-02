@@ -4,6 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
 } from "react";
@@ -45,13 +46,41 @@ export function AppFlowProvider({
   window.setTimeout(() => {
     console.log("Screen changed to", next);
 
-    setScreen(next);
+    window.history.pushState(
+  { screen: next },
+  "",
+  window.location.href
+);
+
+setScreen(next);
 
     window.setTimeout(() => {
       setTransitioning(false);
     }, TRANSITION_DURATION);
   }, TRANSITION_DURATION);
 }, [screen, transitioning]);
+
+
+useEffect(() => {
+  window.history.replaceState(
+    { screen: "landing" },
+    "",
+    window.location.href
+  );
+
+  const handlePopState = (event: PopStateEvent) => {
+    if (event.state?.screen) {
+      setScreen(event.state.screen);
+    } else {
+      setScreen("landing");
+    }
+  };
+
+  window.addEventListener("popstate", handlePopState);
+
+  return () =>
+    window.removeEventListener("popstate", handlePopState);
+}, []);
 
   const value = useMemo(
     () => ({
