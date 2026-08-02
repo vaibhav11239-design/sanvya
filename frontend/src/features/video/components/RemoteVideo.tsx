@@ -14,21 +14,24 @@ export default function RemoteVideo() {
 
   useEffect(() => {
 
-    if (
-      videoRef.current &&
-      remoteStream &&
-      remoteCameraEnabled
-    ) {
+  console.log("Remote Stream:", remoteStream);
 
-      videoRef.current.srcObject =
-        remoteStream;
+  if (
+    videoRef.current &&
+    remoteStream &&
+    remoteCameraEnabled
+  ) {
 
-    }
+    videoRef.current.srcObject = remoteStream;
 
-  }, [
-    remoteStream,
-    remoteCameraEnabled,
-  ]);
+    console.log("Video element updated");
+
+  }
+
+}, [
+  remoteStream,
+  remoteCameraEnabled,
+]);
 
   return (
 

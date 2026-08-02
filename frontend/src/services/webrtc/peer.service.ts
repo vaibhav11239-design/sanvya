@@ -70,16 +70,25 @@ class PeerService {
      * Remote Stream
      */
 
-    this.peerConnection.ontrack =
-      (event) => {
-        console.log(
-          "🎧 Remote Stream Received"
-        );
+    this.peerConnection.ontrack = (event) => {
 
-        this.onRemoteStreamCallback?.(
-          event.streams[0]
-        );
-      };
+  console.log("🎧 Remote Stream Received");
+
+  console.log("Tracks:", event.streams[0].getTracks());
+
+  console.log("Video Tracks:",
+    event.streams[0].getVideoTracks().length
+  );
+
+  console.log("Audio Tracks:",
+    event.streams[0].getAudioTracks().length
+  );
+
+  this.onRemoteStreamCallback?.(
+    event.streams[0]
+  );
+
+};
 
     /*
      * Connection State
