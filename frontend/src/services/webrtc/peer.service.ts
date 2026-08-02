@@ -154,23 +154,25 @@ class PeerService {
    */
 
   async createOffer() {
-    if (!this.peerConnection) {
-      throw new Error(
-        "PeerConnection not initialized."
-      );
-    }
-
-    const offer =
-      await this.peerConnection.createOffer();
-
-    await this.peerConnection.setLocalDescription(
-      offer
+  if (!this.peerConnection) {
+    throw new Error(
+      "PeerConnection not initialized."
     );
-
-    console.log("📤 Offer Created");
-
-    return offer;
   }
+
+  console.log("📝 Creating Offer");
+
+  const offer =
+    await this.peerConnection.createOffer();
+
+  await this.peerConnection.setLocalDescription(
+    offer
+  );
+
+  console.log("✅ Local Offer Set");
+
+  return offer;
+}
 
   /*
    * ----------------------------------------
@@ -179,22 +181,22 @@ class PeerService {
    */
 
   async setRemoteOffer(
-    offer: RTCSessionDescriptionInit
-  ) {
-    if (!this.peerConnection) {
-      throw new Error(
-        "PeerConnection not initialized."
-      );
-    }
-
-    await this.peerConnection.setRemoteDescription(
-      offer
-    );
-
-    console.log(
-      "📥 Remote Offer Set"
+  offer: RTCSessionDescriptionInit
+) {
+  if (!this.peerConnection) {
+    throw new Error(
+      "PeerConnection not initialized."
     );
   }
+
+  console.log("📥 Setting Remote Offer");
+
+  await this.peerConnection.setRemoteDescription(
+    offer
+  );
+
+  console.log("✅ Remote Offer Set");
+}
 
   /*
    * ----------------------------------------
@@ -203,25 +205,25 @@ class PeerService {
    */
 
   async createAnswer() {
-    if (!this.peerConnection) {
-      throw new Error(
-        "PeerConnection not initialized."
-      );
-    }
-
-    const answer =
-      await this.peerConnection.createAnswer();
-
-    await this.peerConnection.setLocalDescription(
-      answer
+  if (!this.peerConnection) {
+    throw new Error(
+      "PeerConnection not initialized."
     );
-
-    console.log(
-      "📤 Answer Created"
-    );
-
-    return answer;
   }
+
+  console.log("📝 Creating Answer");
+
+  const answer =
+    await this.peerConnection.createAnswer();
+
+  await this.peerConnection.setLocalDescription(
+    answer
+  );
+
+  console.log("✅ Local Answer Set");
+
+  return answer;
+}
 
   /*
    * ----------------------------------------
@@ -230,22 +232,22 @@ class PeerService {
    */
 
   async setRemoteAnswer(
-    answer: RTCSessionDescriptionInit
-  ) {
-    if (!this.peerConnection) {
-      throw new Error(
-        "PeerConnection not initialized."
-      );
-    }
-
-    await this.peerConnection.setRemoteDescription(
-      answer
-    );
-
-    console.log(
-      "📥 Remote Answer Set"
+  answer: RTCSessionDescriptionInit
+) {
+  if (!this.peerConnection) {
+    throw new Error(
+      "PeerConnection not initialized."
     );
   }
+
+  console.log("📥 Setting Remote Answer");
+
+  await this.peerConnection.setRemoteDescription(
+    answer
+  );
+
+  console.log("✅ Remote Answer Set");
+}
 
   /*
    * ----------------------------------------
