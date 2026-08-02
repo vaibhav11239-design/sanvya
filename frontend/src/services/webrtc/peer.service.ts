@@ -157,8 +157,6 @@ class PeerService {
     );
   }
 
-  console.log("📝 Creating Offer");
-
   const offer =
     await this.peerConnection.createOffer();
 
@@ -166,7 +164,7 @@ class PeerService {
     offer
   );
 
-  console.log("✅ Local Offer Set");
+  console.log("📤 Offer Created");
 
   return offer;
 }
@@ -186,13 +184,13 @@ class PeerService {
     );
   }
 
-  console.log("📥 Setting Remote Offer");
-
   await this.peerConnection.setRemoteDescription(
     offer
   );
 
-  console.log("✅ Remote Offer Set");
+  console.log(
+    "📥 Remote Offer Set"
+  );
 }
 
   /*
@@ -208,8 +206,6 @@ class PeerService {
     );
   }
 
-  console.log("📝 Creating Answer");
-
   const answer =
     await this.peerConnection.createAnswer();
 
@@ -217,7 +213,9 @@ class PeerService {
     answer
   );
 
-  console.log("✅ Local Answer Set");
+  console.log(
+    "📤 Answer Created"
+  );
 
   return answer;
 }
@@ -237,15 +235,14 @@ class PeerService {
     );
   }
 
-  console.log("📥 Setting Remote Answer");
-
   await this.peerConnection.setRemoteDescription(
     answer
   );
 
-  console.log("✅ Remote Answer Set");
+  console.log(
+    "📥 Remote Answer Set"
+  );
 }
-
   /*
    * ----------------------------------------
    * ICE Candidate

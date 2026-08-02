@@ -210,50 +210,26 @@ receiveCallEnd,
    */
 
   useEffect(() => {
+  return () => {
+    sendCallEnd();
 
-    const cleanup = () => {
+    closeConnection();
 
-      sendCallEnd();
+    mediaService.stopAll();
 
-      closeConnection();
+    setLocalStream(null);
 
-      mediaService.stopAll();
+    setStatus("idle");
 
-      setLocalStream(null);
-
-      setStatus("idle");
-
-      setRoomId(null);
-
-    };
-
-    window.addEventListener(
-      "beforeunload",
-      cleanup
-    );
-
-    return () => {
-
-      window.removeEventListener(
-        "beforeunload",
-        cleanup
-      );
-
-    };
-
-  }, [
-
-    sendCallEnd,
-
-    closeConnection,
-
-    setLocalStream,
-
-    setStatus,
-
-    setRoomId,
-
-  ]);
+    setRoomId(null);
+  };
+}, [
+  sendCallEnd,
+  closeConnection,
+  setLocalStream,
+  setStatus,
+  setRoomId,
+]);
     /*
    * ----------------------------------------
    * Request Camera + Microphone
@@ -346,9 +322,8 @@ receiveCallEnd,
 
       closeConnection();
 
-      peerService.reset();
-
       mediaService.stopAll();
+      signalingService.unsubscribe(roomId!);
 
       setLocalStream(null);
 
@@ -367,26 +342,26 @@ receiveCallEnd,
       console.log("🔴 Video Ended");
 
     }, [
+  roomId,
 
-      sendCallEnd,
+  sendCallEnd,
 
-      closeConnection,
+  closeConnection,
 
-      setLocalStream,
+  setLocalStream,
 
-      setCameraEnabled,
+  setCameraEnabled,
 
-      setMicrophoneEnabled,
+  setMicrophoneEnabled,
 
-      setSpeakerEnabled,
+  setSpeakerEnabled,
 
-      setStatus,
+  setStatus,
 
-      setRoomId,
+  setRoomId,
 
-      setStep,
-
-    ]);
+  setStep,
+]);
 
   /*
    * ----------------------------------------
