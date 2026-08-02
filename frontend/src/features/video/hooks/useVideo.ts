@@ -297,8 +297,6 @@ receiveCallEnd,
 
         await createConnection();
 
-        registerListeners();
-
         await createOffer();
 
         console.log("🎥 Video Started");
@@ -325,8 +323,6 @@ receiveCallEnd,
       requestCameraAndMicrophone,
 
       createConnection,
-
-      registerListeners,
 
       createOffer,
 

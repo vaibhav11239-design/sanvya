@@ -79,6 +79,19 @@ class StompManager {
   }
 
   if (this.client.active) {
+
+    const interval = window.setInterval(() => {
+
+      if (this.connected) {
+
+        clearInterval(interval);
+
+        onConnected?.();
+
+      }
+
+    }, 100);
+
     return;
   }
 
